@@ -12,3 +12,6 @@ Per day in the batch:
 7. Chain: `send_later` for the next day ~10:43 Erbil to prepare the following day. Near the end of the month (~12-25), write next month's plan doc and ask the owner once to approve it.
 
 TikTok (connected 2026-11-27, account "KURDISH DENT", platformAccountId `_000qRAJIHTKORRwTrskpi9PHs2hyfxBh7bc`; never post to "پەیامی تەندروستی"): post BOTH the image (photo post, `title` ≤ 90 chars = headline, `autoAddMusic` true) and the Reel (`isAiGenerated` true, AI voice) at the same times as Instagram. Owner's fixed choices: `privacyLevel` PUBLIC_TO_EVERYONE, `allowComment` true, `musicUsageConfirmed` true. Use a separate draft per platform post.
+
+## Reel style upgrade (owner, 2026-11-28)
+Owner wants Reels ≥ 1 minute, professional 3D, with each thing shown clearly as it is mentioned. Template: `kit/scene3d_cavity.html` (three.js + bloom, cross-section labels with leader lines, captions, info panels), rendered by `kit/rend.py` (timeline warped to the voice's sentence pauses via ffmpeg silencedetect) and mixed by `kit/mix.py` (music.py + ducking + CC0 SFX). Serve the scene folder with `python3 -m http.server 8765`; needs node_modules/three, Rabar_021.ttf and unb800.woff2 next to it. Encode at ~6.5 Mbps (grain makes CRF files huge; GitHub limit 100 MB). A 60 s voice costs ~880 ElevenLabs credits.
