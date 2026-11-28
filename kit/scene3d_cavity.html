@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ckb"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Rabar;src:url(Rabar_021.ttf)}
+@font-face{font-family:Unb;src:url(unb800.woff2);font-weight:800}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0E0820}
+canvas{position:absolute;inset:0}
+#lines{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}
+.ov{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;direction:rtl;font-family:Rabar;pointer-events:none}
+.top{top:150px;gap:18px}
+.kicker{font-size:32px;color:#2EE6B6;letter-spacing:0;padding:6px 26px 8px;border-radius:40px;border:1.5px solid #2EE6B699;background:#2EE6B614;display:flex;gap:14px;align-items:center}
+.kicker em{font-style:normal;font-family:Unb;font-size:22px;color:#1E1236;background:#2EE6B6;border-radius:20px;padding:4px 12px 3px;direction:ltr}
+.h{font-size:88px;line-height:1.2;color:#FFF7EC;margin:0;text-shadow:0 8px 40px #0009;padding:0 60px;font-weight:normal}
+.h b{font-weight:normal;background:linear-gradient(90deg,#2EE6B6,#9BF7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h b.gold{background:linear-gradient(90deg,#FFC233,#FF8A3D);-webkit-background-clip:text;background-clip:text}
+.h b.red{background:linear-gradient(90deg,#FF5A7A,#FF9A6B);-webkit-background-clip:text;background-clip:text}
+.lbl{position:absolute;font-family:Rabar;direction:rtl;white-space:nowrap;display:none;padding:12px 22px 14px;border-radius:22px;background:#140C2AE6;border:1.5px solid #ffffff26;box-shadow:0 18px 40px #0008;color:#FFF7EC}
+.lbl .n{font-size:40px;line-height:1.1;display:flex;align-items:center;gap:12px}
+.lbl .n i{width:20px;height:20px;border-radius:50%;flex-shrink:0;box-shadow:0 0 14px currentColor}
+.lbl .d{font-size:28px;color:#ffffffa8;margin-top:4px}
+.lbl .lat{font-family:system-ui,sans-serif;font-style:italic;font-size:26px;color:#9BF7FF;direction:ltr;text-align:left;margin-top:4px}
+.panel{position:absolute;left:70px;right:70px;display:none;direction:rtl;font-family:Rabar;color:#FFF7EC;background:#140C2AE0;border:1.5px solid #ffffff22;border-radius:34px;padding:26px 34px;box-shadow:0 30px 60px #0007}
+.cap{position:absolute;left:60px;right:60px;bottom:190px;display:flex;justify-content:center;pointer-events:none}
+.cap div{direction:rtl;font-family:Rabar;font-size:44px;line-height:1.45;color:#fff;text-align:center;background:#000000A6;padding:12px 30px 16px;border-radius:22px;max-width:960px}
+.cap b{font-weight:normal;color:#FFC233}
+.brand{position:absolute;top:66px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;font-family:Unb;font-weight:800;font-size:28px;color:#FFF7EC;opacity:.92;direction:ltr}
+.prog{position:absolute;top:38px;left:70px;right:70px;display:flex;gap:10px;direction:ltr}
+.prog div{flex:1;height:7px;border-radius:4px;background:#ffffff22;overflow:hidden}
+.prog div span{display:block;height:100%;background:#2EE6B6;width:0}
+.sec{display:none}
+/* pH */
+.ph-top{display:flex;justify-content:space-between;align-items:baseline}
+.ph-title{font-size:38px}
+.ph-val{font-family:Unb;font-size:64px;direction:ltr;color:#FFC233}
+.ph-bar{position:relative;height:30px;border-radius:15px;margin:18px 0 8px;background:linear-gradient(90deg,#FF3B5C 0%,#FF8A3D 25%,#FFC233 45%,#9BE36B 70%,#2EE6B6 100%);direction:ltr}
+.ph-crit{position:absolute;top:-14px;bottom:-14px;width:4px;background:#fff;border-radius:2px}
+.ph-needle{position:absolute;top:-12px;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:#fff;border:7px solid #1E1236;box-shadow:0 6px 18px #0009}
+.ph-scale{display:flex;justify-content:space-between;font-family:Unb;font-size:22px;color:#ffffff99;direction:ltr}
+.ph-note{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:32px;color:#ffffffc0}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#FFC23322;color:#FFC233;border:1.5px solid #FFC23366;border-radius:30px;padding:4px 18px 8px;font-size:30px}
+/* stages */
+.stg{display:flex;justify-content:space-between;position:relative;direction:rtl}
+.stg:before{content:'';position:absolute;top:31px;left:60px;right:60px;height:5px;background:#ffffff22;border-radius:3px}
+.stg .fill{position:absolute;top:31px;right:60px;height:5px;background:linear-gradient(270deg,#FFC233,#FF3B5C);border-radius:3px;width:0}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:200px;opacity:.45}
+.st .dot{width:66px;height:66px;border-radius:50%;background:#2A1E48;border:3px solid #ffffff44;display:flex;align-items:center;justify-content:center;font-family:Unb;font-size:26px;color:#fff}
+.st .t{font-size:30px;line-height:1.2;text-align:center}
+.st .s{font-size:24px;color:#ffffff99}
+.st.on{opacity:1}.st.on .dot{background:#FFC233;border-color:#FFC233;color:#1E1236;box-shadow:0 0 30px #FFC23399}
+.st.pain .dot{background:#FF3B5C;border-color:#FF3B5C;box-shadow:0 0 34px #FF3B5Ccc}
+/* list */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:20px;font-size:36px;padding:2px 0}
+.row .ic{width:64px;height:64px;flex-shrink:0;border-radius:22px;background:linear-gradient(135deg,#2EE6B6,#18B8A0);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px #2EE6B633}
+.row .tx{display:flex;flex-direction:column}
+.row .tx small{font-size:25px;color:#ffffff99}
+/* pulse rings */
+.ring{position:absolute;border:4px solid #FF3B5C;border-radius:50%;display:none;box-shadow:0 0 30px #FF3B5C}
+.cta{display:flex;gap:18px;margin-top:8px}
+.cta span{font-size:32px;color:#FFF7EC;border:1.5px solid #ffffff44;background:#ffffff12;border-radius:30px;padding:6px 26px 10px;display:flex;align-items:center;gap:10px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<svg id="lines"></svg>
+<div class="prog" id="prog"></div>
+<div class="brand"><svg width="40" height="40" viewBox="10 12 80 80"><path d="M50 21.5 A21 21 0 0 1 84 38 C84 54 76 62 73 84 A5 5 0 0 1 63 84 A13 13 0 0 0 37 84 A5 5 0 0 1 27 84 C24 62 16 54 16 38 A21 21 0 0 1 50 21.5 Z" fill="#FFF7EC"/><path d="M37 47 A13 13 0 0 0 63 47" fill="none" stroke="#1E1236" stroke-width="5" stroke-linecap="round"/><path d="M74 14 Q75.2 20.8 82 22 Q75.2 23.2 74 30 Q72.8 23.2 66 22 Q72.8 20.8 74 14 Z" fill="#2EE6B6"/></svg>kurdish dent</div>
+
+<!-- titles -->
+<div class="ov top sec" id="t0"><span class="kicker">ئایا دەزانیت؟</span><h1 class="h">کرمی ددان<br><b>چۆن دروست دەبێت؟</b></h1></div>
+<div class="ov top sec" id="t1"><span class="kicker"><em>01</em>ناو ددان</span><h1 class="h">ددان لە <b>٣ چین</b> پێکهاتووە</h1></div>
+<div class="ov top sec" id="t2"><span class="kicker"><em>02</em>دوژمنەکە</span><h1 class="h">بەکتریا <b class="gold">شەکر</b> دەخۆن</h1></div>
+<div class="ov top sec" id="t3"><span class="kicker"><em>03</em>هێرشی ترشی</span><h1 class="h">ترشی <b class="gold">مینا</b> دەتوێنێتەوە</h1></div>
+<div class="ov top sec" id="t4"><span class="kicker"><em>04</em>قۆناغەکانی کرم</span><h1 class="h">کرم بەرەو <b class="gold">ناوەوە</b> دەڕوات</h1></div>
+<div class="ov top sec" id="t5"><span class="kicker"><em>05</em>ژان</span><h1 class="h">کە گەیشتە <b class="red">دەمار</b><br>ژان دەست پێدەکات</h1></div>
+<div class="ov top sec" id="t6"><span class="kicker"><em>06</em>پاراستن</span><h1 class="h">٤ هەنگاو بۆ <b>ددانی ساغ</b></h1></div>
+<div class="ov top sec" id="t7" style="top:1150px"><h1 class="h" style="font-family:Unb;font-size:80px;direction:ltr">kurdish dent</h1><div style="font-size:40px;color:#ffffffcc">زانیاریی ڕاست و ئاسان دەربارەی ددان</div><div class="cta"><span>فۆڵۆ بکە</span><span>سەیڤی بکە</span><span>بینێرە بۆ هاوڕێکانت</span></div></div>
+
+<!-- section labels -->
+<div class="lbl" id="a_en"><div class="n"><i style="background:#FFFFFF;color:#fff"></i>مینا</div><div class="d">ڕەقترین بەشی لەشی مرۆڤ</div></div>
+<div class="lbl" id="a_de"><div class="n"><i style="background:#F2C96B;color:#F2C96B"></i>عاج</div><div class="d">نەرمتر و زەردباو</div></div>
+<div class="lbl" id="a_pu"><div class="n"><i style="background:#FF4D6D;color:#FF4D6D"></i>دەمار (پەلپ)</div><div class="d">خوێن و هەستی تێدایە</div></div>
+<div class="lbl" id="a_ca"><div class="n"><i style="background:#FF7A8A;color:#FF7A8A"></i>کەناڵی ڕەگ</div><div class="d">دەمار بە ڕەگدا دەڕوات</div></div>
+<div class="lbl" id="a_gu"><div class="n"><i style="background:#F08497;color:#F08497"></i>پووک</div><div class="d">ملی ددان دەپارێزێت</div></div>
+<div class="lbl" id="a_bo"><div class="n"><i style="background:#E7D3B0;color:#E7D3B0"></i>ئێسکی شەویلگە</div><div class="d">ڕەگەکان ڕادەگرێت</div></div>
+<div class="lbl" id="a_ba"><div class="n"><i style="background:#B79CFF;color:#B79CFF"></i>بەکتریای کرمی ددان</div><div class="lat">Streptococcus mutans</div></div>
+<div class="lbl" id="a_su"><div class="n"><i style="background:#fff;color:#fff"></i>شەکر</div><div class="d">خۆراکی بەکتریاکان</div></div>
+<div class="lbl" id="a_h"><div class="n"><i style="background:#FFC233;color:#FFC233"></i>ترشی</div><div class="d">کانزای مینا دەتوێنێتەوە</div></div>
+<div class="lbl" id="a_dc"><div class="n"><i style="background:#7A4A22;color:#C47A3A"></i>کرم</div><div class="d">ناوچەی تێکچوو</div></div>
+<div class="lbl" id="a_pn"><div class="n"><i style="background:#FF3B5C;color:#FF3B5C"></i>دەمار تووشبووە</div><div class="d">هەوکردن و ژانی توند</div></div>
+<div class="lbl" id="a_fl"><div class="n"><i style="background:#2EE6B6;color:#2EE6B6"></i>فلۆراید</div><div class="d">مینا بەهێز دەکاتەوە</div></div>
+<div class="ring" id="r1"></div><div class="ring" id="r2"></div><div class="ring" id="r3"></div>
+
+<!-- panels -->
+<div class="panel" id="p3" style="bottom:370px">
+ <div class="ph-top"><div class="ph-title">ترشێتیی دەم (pH)</div><div class="ph-val" id="phv">7.0</div></div>
+ <div class="ph-bar"><div class="ph-crit" id="phc"></div><div class="ph-needle" id="phn"></div></div>
+ <div class="ph-scale"><span>4</span><span>5</span><span>5.5</span><span>6</span><span>7</span></div>
+ <div class="ph-note"><span>خوار <b style="font-family:Unb;font-weight:normal;color:#FF8A3D">5.5</b> = مینا دەتوێتەوە</span><span class="chip">⏱ نزیکەی ٢٠ خولەک</span></div>
+</div>
+<div class="panel" id="p4" style="bottom:370px;padding:28px 20px 24px">
+ <div class="stg"><div class="fill" id="sfill"></div>
+  <div class="st" id="s1"><div class="dot">1</div><div class="t">لەکەی سپی</div><div class="s">سەرەتا</div></div>
+  <div class="st" id="s2"><div class="dot">2</div><div class="t">کونی مینا</div><div class="s">بێ ئازار</div></div>
+  <div class="st" id="s3"><div class="dot">3</div><div class="t">گەیشتن بە عاج</div><div class="s">هەستیاری</div></div>
+  <div class="st" id="s4"><div class="dot">4</div><div class="t">گەیشتن بە دەمار</div><div class="s">ژانی توند</div></div>
+ </div>
+</div>
+<div class="panel" id="p6" style="bottom:360px;padding:20px 30px">
+ <div class="list">
+  <div class="row"><div class="ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E1236" stroke-width="2.2" stroke-linecap="round"><path d="M3 17l9-9"/><path d="M12 8l3-3 4 4-3 3z"/><path d="M14 4l1-1M17 7l1-1M20 10l1-1"/></svg></div><div class="tx">فڵچە بە هەویری فلۆرایددار<small>ڕۆژی دوو جار · دوو خولەک</small></div></div>
+  <div class="row"><div class="ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E1236" stroke-width="2.2" stroke-linecap="round"><path d="M4 20C8 14 16 10 20 4"/><circle cx="20" cy="4" r="1.5"/><circle cx="4" cy="20" r="1.5"/></svg></div><div class="tx">دەزوولەی ددان<small>ڕۆژانە، نێوان ددانەکان</small></div></div>
+  <div class="row"><div class="ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E1236" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M4 4l16 16"/></svg></div><div class="tx">شیرینی کەمتر<small>نەک بە درێژایی ڕۆژ</small></div></div>
+  <div class="row"><div class="ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E1236" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div class="tx">پشکنین لای دکتۆری ددان<small>هەر ٦ مانگ جارێک</small></div></div>
+ </div>
+</div>
+<div class="cap" id="cap"><div id="capt"></div></div>
+<div class="flash" id="flash"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W=1080,H=1920;
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H,false); renderer.setPixelRatio(1);
+renderer.toneMapping=THREE.AgXToneMapping; renderer.toneMappingExposure=0.95;
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.localClippingEnabled=true;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=0.6;
+const cam=new THREE.PerspectiveCamera(30,W/H,0.1,200); scene.add(cam);
+const key=new THREE.DirectionalLight(0xfff4e6,2.6); key.position.set(3,6,5); key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.radius=10; key.shadow.bias=-0.0005; scene.add(key);
+const rim=new THREE.DirectionalLight(0x6ff7da,3.0); rim.position.set(-5,3,-4); scene.add(rim);
+const rim2=new THREE.DirectionalLight(0xb79cff,2.0); rim2.position.set(5,1,-4); scene.add(rim2);
+const fill=new THREE.PointLight(0xffffff,12,12); fill.position.set(0,-1,4); scene.add(fill);
+
+// ---------- background shader (camera-attached) ----------
+const bgU={uA:{value:new THREE.Color()},uB:{value:new THREE.Color()},uC:{value:new THREE.Color()},uP:{value:new THREE.Color()},uT:{value:0},uY:{value:0.56}};
+const bgM=new THREE.ShaderMaterial({uniforms:bgU,depthWrite:false,depthTest:false,
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec2 vUv;uniform vec3 uA,uB,uC,uP;uniform float uT,uY;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ void main(){vec2 p=vUv; vec2 q=(p-vec2(.5,uY))*vec2(1.,1.78);
+  float d=length(q);
+  vec3 c=mix(uA,uB,smoothstep(0.,.62,d)); c=mix(c,uC,smoothstep(.5,1.25,d));
+  vec2 o1=vec2(.5+.32*sin(uT*.21),.72+.08*cos(uT*.17)); vec2 o2=vec2(.5+.35*cos(uT*.15+1.),.3+.07*sin(uT*.23));
+  c+=uP*.22*exp(-pow(length((p-o1)*vec2(1.,1.78))/.33,2.)); c+=uP*.14*exp(-pow(length((p-o2)*vec2(1.,1.78))/.4,2.));
+  // floor glow under the subject
+  c+=uA*.18*exp(-pow(length((p-vec2(.5,.36))*vec2(1.,5.))/.5,2.));
+  // dotted grid
+  vec2 g=fract(p*vec2(36.,64.))-.5; c+=vec3(1.)*.022*smoothstep(.09,.0,length(g))*smoothstep(.0,.6,d);
+  c+=(h(p*vec2(1080.,1920.)+uT)-.5)*.035;
+  gl_FragColor=vec4(c,1.);}`});
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(1,1),bgM); bg.renderOrder=-10; bg.frustumCulled=false;
+{const d=150,h=2*d*Math.tan(THREE.MathUtils.degToRad(15)); bg.scale.set(h*W/H*1.02,h*1.02,1); bg.position.z=-d;} cam.add(bg);
+
+// ---------- dust / bokeh particles ----------
+function softTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
+const dustG=new THREE.BufferGeometry(); const DN=220; const dp=new Float32Array(DN*3); const dseed=[];
+let _sd=7;const rnd=()=>{_sd=(_sd*16807)%2147483647;return _sd/2147483647;}; for(let i=0;i<DN;i++){dseed.push([rnd()*8-4,rnd()*9-4.5,rnd()*6-4,rnd()*6.28]);}
+dustG.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const dustM=new THREE.PointsMaterial({size:0.06,map:softTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0x9BF7FF,opacity:0.55});
+const dust=new THREE.Points(dustG,dustM); scene.add(dust);
+
+// ---------- tooth (marching cubes) ----------
+const RES=90;
+const cEn=new THREE.Color(0xFBF8F1), cRoot=new THREE.Color(0xE9D7B2);
+function molar(add,s=1,opt={}){
+  const S=(x,y,z,r,col)=>add(0.5+(x-0.5)*s,0.5+(y-0.5)*s,0.5+(z-0.5)*s,r*s*s,col);
+  // crown body
+  S(0.5,0.635,0.5,0.75,cEn); S(0.5,0.575,0.5,0.6,cEn);
+  for(const [x,z] of [[0.41,0.415],[0.59,0.415],[0.41,0.585],[0.59,0.585]]){S(x,0.675,z,0.12,cEn); S(x,0.63,z,0.12,cEn);}
+  for(const [x,z] of [[0.5,0.385],[0.5,0.615],[0.38,0.5],[0.62,0.5]]) S(x,0.62,z,0.12,cEn);
+  // neck
+  S(0.5,0.50,0.5,0.30,cRoot);
+  // roots (2, slightly flattened, curving)
+  for(const sx of [-1,1]){ for(let i=0;i<22;i++){ const f=i/21; const y=0.49-f*0.31; const x=0.5+sx*(0.075+0.05*f-0.03*f*f);
+     const r=(0.16-0.13*f*f)*0.42; S(x,y,0.475,r,cRoot); S(x,y,0.525,r,cRoot);} }
+  if(!opt.nofissure){ for(const [x,z,r] of [[0.5,0.5,0.05],[0.5,0.44,0.025],[0.5,0.56,0.025],[0.44,0.5,0.025],[0.56,0.5,0.025]]) S(x,0.715,z,-r,cEn); }
+}
+function mc(mat,res,fn,colors=false){const m=new MarchingCubes(res,mat,false,colors,90000); m.isolation=80; m.reset();
+  fn((x,y,z,r,col)=>m.addBall(x,y,z,r,12,col)); m.update(); m.castShadow=true; m.receiveShadow=true; return m;}
+function enamelMat(clip){return new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:0.2,metalness:0,clearcoat:1,clearcoatRoughness:0.08,sheen:0.5,sheenRoughness:0.4,sheenColor:new THREE.Color(0xfff0dc),specularIntensity:0.8,side:THREE.DoubleSide,clippingPlanes:clip||[]});}
+const SCALE=1.6;
+const tooth=mc(enamelMat(),RES,a=>molar(a),true); tooth.scale.setScalar(SCALE); scene.add(tooth);
+
+// ---------- cross-section group ----------
+const clip=[new THREE.Plane(new THREE.Vector3(0,0,-1),0)];
+const section=new THREE.Group(); scene.add(section);
+const sEn=mc(enamelMat(clip),RES,a=>molar(a),true);
+const sDe=mc(new THREE.MeshPhysicalMaterial({color:0xF2C96B,vertexColors:false,roughness:0.55,sheen:0.6,sheenColor:new THREE.Color(0xffe2a0),side:THREE.DoubleSide,clippingPlanes:clip}),RES,a=>molar(a,0.86,{nofissure:true}));
+const pulpMat=new THREE.MeshPhysicalMaterial({color:0xFF4D6D,roughness:0.4,emissive:0xff1744,emissiveIntensity:0.25,side:THREE.DoubleSide,clippingPlanes:clip});
+const sPu=mc(pulpMat,RES,add=>{ add(0.5,0.585,0.5,0.10); add(0.5,0.555,0.5,0.08); add(0.45,0.615,0.5,0.025); add(0.55,0.615,0.5,0.025);
+  for(const sx of [-1,1]) for(let i=0;i<30;i++){const f=i/29; const y=0.54-f*0.34; const x=0.5+sx*(0.05+0.075*f-0.03*f*f); add(x,y,0.5,0.009-0.005*f);} });
+// gum
+const gumMat=new THREE.MeshPhysicalMaterial({color:0xE9798E,roughness:0.42,sheen:1,sheenColor:new THREE.Color(0xffc2cc),clearcoat:0.4,clearcoatRoughness:0.3,side:THREE.DoubleSide,clippingPlanes:clip});
+const sGu=mc(gumMat,64,add=>{for(let i=0;i<20;i++){const a=i/20*Math.PI*2; add(0.5+Math.cos(a)*0.165,0.485,0.5+Math.sin(a)*0.13,0.05); add(0.5+Math.cos(a)*0.2,0.45,0.5+Math.sin(a)*0.17,0.07); add(0.5+Math.cos(a)*0.26,0.43,0.5+Math.sin(a)*0.2,0.06);} });
+// bone
+function boneTex(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#E9D6B4';g.fillRect(0,0,512,512);
+  let r=7;for(let i=0;i<520;i++){const x=(Math.sin(i*12.9898)*43758.5453%1+1)%1*512,y=(Math.sin(i*78.233)*12345.678%1+1)%1*512,s=4+((i*37)%11);g.fillStyle=`rgba(${150+(i%40)},${100+(i%30)},${70},${0.35+((i%7)/20)})`;g.beginPath();g.ellipse(x,y,s,s*0.7,i,0,6.3);g.fill();}
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace; return t;}
+const boneMat=new THREE.MeshPhysicalMaterial({map:boneTex(),roughness:0.75,side:THREE.DoubleSide,clippingPlanes:clip,sheen:0.3});
+const sBo=new THREE.Mesh(new RoundedBoxGeometry(1.95,0.95,1.2,6,0.22),boneMat); sBo.position.set(0,-0.72,0); sBo.receiveShadow=true;
+// vessels
+function vessel(xs,col){const pts=[]; for(let i=0;i<=12;i++){const t=i/12; const y=0.32-t*1.55; const x=xs*(0.12+0.27*t)+(t>0.92?xs*0.05:0); pts.push(new THREE.Vector3(x,y,-0.02));}
+  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),64,0.018,10),new THREE.MeshPhysicalMaterial({color:col,roughness:0.3,emissive:col,emissiveIntensity:0.35,clippingPlanes:[]}));}
+const ves=new THREE.Group(); for(const sx of [-1,1]){const a=vessel(sx,0xff2d4a); a.position.x=-sx*0.012; const b=vessel(sx,0x4a7bff); b.position.x=sx*0.02; ves.add(a,b);}
+// decay
+function blob(r,seed){const g=new THREE.IcosahedronGeometry(r,6);const p=g.attributes.position,v=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=1+0.18*Math.sin(v.x*19+seed)*Math.cos(v.y*23)*Math.sin(v.z*17+seed*2)+0.08*Math.sin(v.x*51+v.y*47);v.multiplyScalar(n);p.setXYZ(i,v.x,v.y,v.z);} g.computeVertexNormals(); return g;}
+const decayMat=new THREE.MeshPhysicalMaterial({color:0x3a2210,roughness:0.85,side:THREE.DoubleSide,clippingPlanes:clip,emissive:0x000000});
+const decay=new THREE.Mesh(blob(0.5,1),decayMat);
+[sEn,sDe,sPu,sGu].forEach(o=>o.scale.setScalar(SCALE));
+section.add(sBo,sGu,sEn,sDe,ves,sPu,decay);
+let holeQ=-1;
+function setHole(h){const q=Math.round(h*30); if(q===holeQ)return; holeQ=q; const hv=q/30;
+  for(const [m,sc] of [[sEn,1],[sDe,0.86]]){ m.reset(); molar((x,y,z,r,col)=>m.addBall(x,y,z,r,12,col),sc,{nofissure:sc!=1});
+    if(hv>0){ const hs=hv*(sc==1?1:Math.max(0,(hv-0.45)/0.55)); if(hs>0){ m.addBall(0.488,0.725,0.5,-0.05*hs,12,cEn); m.addBall(0.488,0.69,0.5,-0.03*hs,12,cEn);} }
+    m.update(); }}
+
+
+// ---------- bacteria chains (S. mutans = cocci in chains) ----------
+const bugs=new THREE.Group(); const bugCols=[0xB79CFF,0x7BE3A0,0x8FD8FF,0xC6A6FF,0x9BE36B,0xA0B8FF];
+for(let i=0;i<10;i++){const ch=new THREE.Group(); const col=bugCols[i%6];
+  const m=new THREE.MeshPhysicalMaterial({color:col,roughness:0.3,clearcoat:0.8,sheen:1,sheenColor:new THREE.Color(0xffffff),emissive:col,emissiveIntensity:0.12});
+  const n=4+(i%3); for(let j=0;j<n;j++){const s=new THREE.Mesh(blob(0.07,i*3+j),m); s.scale.set(1,0.88,0.92); s.userData.j=j; s.castShadow=true; ch.add(s);}
+  ch.userData={a:i/10*Math.PI*2,r:1.05+0.28*(i%3),y:-0.35+0.22*(i%5),sp:0.35+0.1*(i%3),n}; bugs.add(ch);} scene.add(bugs);
+// sugar crystals
+const sugar=new THREE.Group(); const sm=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.18,clearcoat:1,iridescence:0.5,iridescenceIOR:1.4,sheen:0.4});
+for(let i=0;i<7;i++){const c=new THREE.Mesh(new RoundedBoxGeometry(0.2,0.2,0.2,3,0.018),sm); c.userData={a:i*0.9,r:1.35+0.15*(i%2),y:0.95-i*0.14}; c.castShadow=true; sugar.add(c);} scene.add(sugar);
+// acid: H+ sprites + droplets
+function txtTex(t,col){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.font='800 120px Unb';g.textAlign='center';g.textBaseline='middle';g.shadowColor=col;g.shadowBlur=30;g.fillStyle=col;g.fillText(t,128,136);return new THREE.CanvasTexture(c);}
+const acid=new THREE.Group(); let hTex;
+const am=new THREE.MeshPhysicalMaterial({color:0xFFD84D,roughness:0.05,transparent:true,opacity:0.8,emissive:0xFFA000,emissiveIntensity:0.5});
+for(let i=0;i<36;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(0.03+0.025*((i*37)%7)/7,16,16),am); s.userData={x:Math.sin(i*2.3)*0.9,z:Math.cos(i*1.7)*0.9,o:i*0.17}; acid.add(s);} scene.add(acid);
+const hplus=new THREE.Group(); scene.add(hplus);
+// toothbrush
+const brush=new THREE.Group();
+const bMat=new THREE.MeshPhysicalMaterial({color:0x2EE6B6,roughness:0.22,clearcoat:1,clearcoatRoughness:0.05});
+const gMat=new THREE.MeshPhysicalMaterial({color:0x1E1236,roughness:0.6});
+const handle=new THREE.Mesh(new THREE.CapsuleGeometry(0.085,2.2,8,32),bMat); handle.rotation.z=Math.PI/2; handle.position.x=1.5;
+const grip=new THREE.Mesh(new THREE.CapsuleGeometry(0.095,0.6,8,32),gMat); grip.rotation.z=Math.PI/2; grip.position.x=1.9;
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.07,0.5,24),bMat); neck.rotation.z=Math.PI/2; neck.position.x=0.45;
+const head=new THREE.Mesh(new RoundedBoxGeometry(0.62,0.07,0.24,4,0.03),bMat);
+brush.add(handle,grip,neck,head);
+const bristleG=new THREE.CylinderGeometry(0.014,0.014,0.2,6); const bw=new THREE.MeshPhysicalMaterial({color:0xFFFFFF,roughness:0.35}); const bt=new THREE.MeshPhysicalMaterial({color:0x8FD8FF,roughness:0.35});
+const NB=16*5; const bW=new THREE.InstancedMesh(bristleG,bw,NB), bT=new THREE.InstancedMesh(bristleG,bt,NB); const dm=new THREE.Object3D(); let k=0,k2=0;
+for(let i=0;i<16;i++)for(let j=0;j<5;j++){dm.position.set(-0.27+i*0.036,-0.13-(j%2)*0.015,-0.084+j*0.042); dm.updateMatrix(); if((i+j)%3==0)bT.setMatrixAt(k2++,dm.matrix); else bW.setMatrixAt(k++,dm.matrix);} bW.count=k; bT.count=k2;
+brush.add(bW,bT); brush.traverse(o=>o.castShadow=true); scene.add(brush);
+// foam bubbles
+const foam=new THREE.Group(); const fm=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.05,transparent:true,opacity:0.55,iridescence:1,iridescenceIOR:1.3});
+for(let i=0;i<26;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(0.03+0.04*((i*13)%7)/7,16,16),fm); s.userData={a:i*2.4,r:0.2+0.35*((i*7)%5)/5,y:0.72+0.12*((i*3)%4)/4}; foam.add(s);} scene.add(foam);
+// fluoride shield (fresnel)
+const shieldM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.FrontSide,uniforms:{uT:{value:0},uA:{value:1}},
+ vertexShader:'varying vec3 vN,vV,vP;void main(){vec4 w=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-w.xyz);vP=position;gl_Position=projectionMatrix*w;}',
+ fragmentShader:`varying vec3 vN,vV,vP;uniform float uT,uA;void main(){float f=pow(1.-max(dot(vN,vV),0.),2.6);
+  vec3 p=vP*6.;float hx=abs(sin(p.x+uT)*sin(p.y*1.15)*sin(p.z+uT*.7));float line=smoothstep(.9,.98,1.-hx)*.35;
+  float wave=smoothstep(.0,.08,.08-abs(fract(vP.y*.35-uT*.35)-.5))*.5;
+  vec3 c=vec3(.18,.9,.71)*(f*1.1+line*f+wave*.6);gl_FragColor=vec4(c*uA,1.);}`});
+const shield=new THREE.Mesh(new THREE.SphereGeometry(1.3,96,96),shieldM); shield.scale.set(1,1.18,1); scene.add(shield);
+const fions=new THREE.Group(); const fTex=txtTex('F','#2EE6B6');
+for(let i=0;i<18;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:fTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); s.scale.setScalar(0.22); s.userData={a:i*0.7,r:1.7+0.2*(i%3),y:-0.8+0.11*i}; fions.add(s);} scene.add(fions);
+// sparkles
+const sparks=new THREE.Group(); const spm=new THREE.MeshBasicMaterial({color:0xffffff});
+for(let i=0;i<16;i++){const s=new THREE.Mesh(new THREE.OctahedronGeometry(0.035,0),spm); s.scale.set(1,2.2,1); s.userData={a:i*0.9,r:1.2+0.22*(i%3),y:-0.7+0.12*i}; sparks.add(s);} scene.add(sparks);
+// contact shadow
+const sg=new THREE.Mesh(new THREE.CircleGeometry(1.6,64),new THREE.ShadowMaterial({opacity:0.4})); sg.rotation.x=-Math.PI/2; sg.position.y=-1.35; sg.receiveShadow=true; scene.add(sg);
+
+// ---------- post ----------
+const composer=new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W,H);
+composer.addPass(new RenderPass(scene,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),0.22,0.4,0.97); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---------- timeline ----------
+const SC=[
+ {t:0, A:0x5A33A8,B:0x231445,C:0x0B0619,P:0x2EE6B6,cz:8.6},
+ {t:6, A:0x1F6E73,B:0x0F3036,C:0x041012,P:0x9BF7FF,cz:9.6},
+ {t:14,A:0x47309A,B:0x1B1240,C:0x070514,P:0xB79CFF,cz:9.4},
+ {t:22,A:0x7A5512,B:0x2D1D07,C:0x0C0802,P:0xFFC233,cz:8.2},
+ {t:30,A:0x5C2A1E,B:0x26110C,C:0x0A0404,P:0xFF8A3D,cz:8.4},
+ {t:38,A:0x7A1430,B:0x2E0814,C:0x0C0206,P:0xFF3B5C,cz:8.2},
+ {t:46,A:0x168A72,B:0x0B3B33,C:0x031412,P:0x2EE6B6,cz:12.5},
+ {t:55,A:0x5A33A8,B:0x231445,C:0x0B0619,P:0x2EE6B6,cz:10.5}];
+window.DUR=60;
+const CAPS=[
+ [0.4,'ئایا دەزانیت <b>کرمی ددان</b> چۆن دروست دەبێت؟'],
+ [3.2,'با پێکەوە بچینە <b>ناو ددانەوە</b>'],
+ [6.3,'ددان لە سێ چین پێکهاتووە: <b>مینا</b>، ڕەقترین بەشی لەش'],
+ [9.6,'لە ژێریدا <b>عاج</b>، و لە ناوەڕاستدا <b>دەمار</b> کە خوێن و هەستی تێدایە'],
+ [14.3,'لە دەمماندا بەکتریایەک هەیە بە ناوی <b>ستریپتۆکۆکەس میوتانس</b>'],
+ [18.0,'هەر جارێک <b>شیرینی</b> دەخۆین، ئەم بەکتریایانە شەکرەکە دەخۆن'],
+ [22.3,'پاشان <b>ترشی</b> دروست دەکەن و ترشێتیی دەم بەرز دەبێتەوە'],
+ [26.0,'کە pH دابەزی بۆ خوار <b>5.5</b>، مینا دەست دەکات بە توانەوە'],
+ [30.3,'بە دووبارەبوونەوە، سەرەتا <b>لەکەیەکی سپی</b> دروست دەبێت'],
+ [34.0,'پاشان مینا <b>کون</b> دەبێت و کرمەکە دەگاتە عاج'],
+ [38.3,'کاتێک دەگاتە <b>دەمار</b>، ژانی توند دەست پێدەکات'],
+ [42.0,'بۆیە کرم لە سەرەتادا <b>بێ ئازارە</b> و پشکنین گرنگە'],
+ [46.3,'بۆ پاراستنی ددانەکانت ئەم <b>٤ هەنگاوە</b> بگرە'],
+ [55.3,'بۆ زانیاریی زیاتر <b>کوردیش دێنت</b> فۆڵۆ بکە']];
+window.CAPS=CAPS;
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eb=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const prog=document.getElementById('prog'); SC.forEach(()=>{const d=document.createElement('div');d.appendChild(document.createElement('span'));prog.appendChild(d);});
+function show(id,t,t0,t1,disp='flex'){const e=document.getElementById(id); if(!e)return false; if(t<t0||t>=t1){e.style.display='none';return false}
+  e.style.display=disp; const p=eo(cl((t-t0)/0.6)); const out=cl((t1-t)/0.35); e.style.opacity=Math.min(p,out); e.style.transform=`translateY(${(1-p)*60}px)`; return true;}
+const svg=document.getElementById('lines'); const v3=new THREE.Vector3();
+function proj(obj,x,y,z){v3.set(x,y,z); obj.localToWorld(v3); v3.project(cam); return [(v3.x+1)/2*W,(1-v3.y)/2*H];}
+let lineHTML='';
+function anchor(id,t,t0,t1,obj,lp,pos){ if(!show(id,t,t0,t1,'block'))return; const e=document.getElementById(id);
+  e.style.left=pos[0]+'px'; e.style.top=pos[1]+'px'; e.style.transform='none';
+  const [ax,ay]=proj(obj,...lp); const r=e.getBoundingClientRect(); const right=r.left+r.width/2>ax;
+  const lx=right?r.left:r.right, ly=r.top+r.height/2; const p=eo(cl((t-t0-0.15)/0.6));
+  const ex=lx+(ax-lx)*p, ey=ly+(ay-ly)*p; const col='#ffffffcc';
+  lineHTML+=`<path d="M${lx} ${ly} L${(lx+ex)/2} ${ly} L${ex} ${ey}" stroke="${col}" stroke-width="3" fill="none" opacity="${e.style.opacity}"/><circle cx="${ex}" cy="${ey}" r="${10*p}" fill="#fff" opacity="${e.style.opacity}"/><circle cx="${ex}" cy="${ey}" r="${22*p}" fill="none" stroke="#fff" stroke-width="2" opacity="${0.5*e.style.opacity}"/>`;}
+const tmpA=new THREE.Color(),tmpB=new THREE.Color();
+function lerpHex(a,b,k,out){tmpA.setHex(a);tmpB.setHex(b);return out.copy(tmpA).lerp(tmpB,k);}
+
+window.render=function(t){
+  let si=0; SC.forEach((s,i)=>{if(t>=s.t)si=i}); const s=SC[si]; const lt=t-s.t; const nextT=SC[si+1]?SC[si+1].t:window.DUR; const sl=nextT-s.t;
+  const pv=SC[Math.max(0,si-1)]; const tk=si==0?1:eio(cl(lt/0.9));
+  lerpHex(pv.A,s.A,tk,bgU.uA.value); lerpHex(pv.B,s.B,tk,bgU.uB.value); lerpHex(pv.C,s.C,tk,bgU.uC.value); lerpHex(pv.P,s.P,tk,bgU.uP.value); bgU.uT.value=t;
+  [...prog.children].forEach((d,i)=>{const a=SC[i].t,b=SC[i+1]?SC[i+1].t:window.DUR; d.firstChild.style.width=(cl((t-a)/(b-a))*100)+'%';});
+  document.getElementById('flash').style.opacity=si>0?0.18*cl(1-lt/0.25):0;
+  const intro=eb(cl(lt/0.9));
+  // visibility
+  tooth.visible=[0,2,3,6,7].includes(si); section.visible=[1,4,5].includes(si);
+  bugs.visible=[2,3,4].includes(si); sugar.visible=si==2; acid.visible=si==3; hplus.visible=si==3; brush.visible=si==6; foam.visible=si==6; shield.visible=si==6; fions.visible=si==6;
+  sparks.visible=[0,6,7].includes(si); sg.visible=![1,4,5].includes(si);
+  // tooth
+  const hero=si==7?0.8:1; tooth.scale.setScalar(SCALE*hero*(0.55+0.45*intro));
+  tooth.position.y=(si==7?0.55:0.0)+Math.sin(t*1.1)*0.05; tooth.rotation.set(0.12+Math.sin(t*0.5)*0.05,t*0.42+(si==0?-0.2:0),Math.sin(t*0.7)*0.04);
+  const tm=tooth.material; if(si==3){const k=eo(cl((lt-2)/5)); tm.roughness=0.2+0.45*k; tm.clearcoat=1-0.8*k; tm.color.setRGB(1,1-0.06*k,1-0.14*k);} else {tm.roughness=0.2; tm.clearcoat=1; tm.color.setRGB(1,1,1);}
+  // section
+  const secS=si==1?1:1.12; section.scale.setScalar(secS*(si==1?(0.7+0.3*intro):1));
+  section.rotation.set(0.05,(si==1?-0.35:-0.25)+Math.sin(t*0.35)*0.22,0); section.position.y=si==1?-0.05:-0.25;
+  sBo.visible=sGu.visible=ves.visible=true;
+  // decay progression
+  let dk=0; if(si==4) dk=cl((lt-0.4)/7.2); if(si==5) dk=1; const stage=dk<0.2?0:dk<0.45?1:dk<0.75?2:3;
+  decay.visible=si>=4&&si<=5;
+  {const depth=0.05+0.55*eio(dk); const wdt=0.12+0.16*cl(dk*1.6); const top=0.72;
+   decay.scale.set(wdt,depth,wdt); decay.position.set(-0.04,top-depth*0.31,0); setHole(si>=4?cl((dk-0.18)/0.4):0);
+   lerpHex(0xEDE3CF,0x3a2210,cl(dk*3.5),decayMat.color); decayMat.emissive.setHex(si==5?0x5a0010:0x000000); decayMat.emissiveIntensity=si==5?0.3+0.3*Math.sin(t*6):0;}
+  pulpMat.emissiveIntensity=si==5?0.6+0.9*(0.5+0.5*Math.sin(t*6.2)):0.3; pulpMat.color.setHex(si==5?0xFF2D4A:0xFF4D6D);
+  bloom.strength=si==5?0.55:si==6?0.4:0.2;
+  // bacteria
+  bugs.children.forEach((ch,i)=>{const u=ch.userData; let a=u.a+t*u.sp, r=u.r, y=u.y;
+    if(si==4){ r=0.5+0.18*(i%3); y=0.95+0.08*(i%3); }
+    ch.position.set(Math.cos(a)*r,y+Math.sin(t*1.6+i)*0.08,Math.sin(a)*r); ch.rotation.set(Math.sin(t+i)*0.6,-a,Math.cos(t*0.8+i)*0.5);
+    ch.children.forEach(sp=>{const j=sp.userData.j; const off=j-(u.n-1)/2; sp.position.set(off*0.125,Math.sin(t*3+j*0.9+i)*0.03,Math.cos(t*2.4+j)*0.02); sp.rotation.set(t+j,t*0.7,0);});
+    ch.scale.setScalar((si==4?0.55:1)*(eb(cl((lt-i*0.07)/0.6))||0.0001)); ch.visible=!(si==4&&i>4);});
+  // sugar
+  sugar.children.forEach((c,i)=>{const u=c.userData; const a=u.a+t*0.35; const eat=si==2?cl((lt-3.5-i*0.35)/1.2):0; const rr=u.r*(1-0.45*eat);
+    c.position.set(Math.cos(a)*rr,u.y+Math.sin(t*1.5+i)*0.1,Math.sin(a)*rr); c.rotation.set(t*0.8+i,t*0.6,i);
+    c.scale.setScalar((eb(cl((lt-0.3-i*0.08)/0.6))||0.0001)*(1-0.85*eat)+0.0001);});
+  // acid
+  acid.children.forEach((b,i)=>{const u=b.userData; const y=1.4-((lt*0.42+u.o)%2.4); b.position.set(u.x*(0.75+0.25*Math.sin(i+t)),y,u.z*(0.75+0.25*Math.cos(i))); b.visible=lt>0.3;});
+  if(si==3&&hplus.children.length==0){hTex=txtTex('H⁺','#FFC233'); for(let i=0;i<16;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:hTex,transparent:true,depthWrite:false})); sp.userData={a:i*1.1,r:1.25+0.25*(i%3),o:i*0.37}; hplus.add(sp);} }
+  hplus.children.forEach((sp,i)=>{const u=sp.userData; const ph=((lt*0.3+u.o)%1); const a=u.a+t*0.3; const r=u.r*(1-0.45*ph); sp.position.set(Math.cos(a)*r,1.5-ph*1.4,Math.sin(a)*r); sp.scale.setScalar(0.3*(1-ph*0.4)); sp.material.opacity=cl(lt-0.5)*Math.sin(ph*Math.PI);});
+  // brush & foam & shield
+  {const sw=Math.sin(t*10)*0.14; brush.position.set(0.25+sw,1.02+Math.abs(Math.cos(t*10))*0.02,0.12); brush.rotation.set(0.25,0.55,-0.12); const bi=eo(cl(lt/0.8)); brush.position.x+=(1-bi)*3; brush.visible=si==6&&lt<9;}
+  foam.children.forEach((f,i)=>{const u=f.userData; const a=u.a+t*0.8; f.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*2+i)*0.03,Math.sin(a)*u.r); f.scale.setScalar(eb(cl((lt-0.8-i*0.04)/0.5))||0.0001);});
+  shieldM.uniforms.uT.value=t; shieldM.uniforms.uA.value=eo(cl((lt-1.4)/0.8)); shield.scale.set(1*(0.85+0.15*eo(cl((lt-1.4)/0.8))),1.18,1); shield.position.y=0.05;
+  fions.children.forEach((f,i)=>{const u=f.userData; const ph=cl((lt-1.8-i*0.15)/2.2); const a=u.a+t*0.5; const r=u.r*(1-0.55*eo(ph)); f.position.set(Math.cos(a)*r,u.y+0.1,Math.sin(a)*r); f.material.opacity=Math.sin(ph*Math.PI)*0.95;});
+  sparks.children.forEach((sp,i)=>{const u=sp.userData; const a=u.a+t*0.5; sp.position.set(Math.cos(a)*u.r,u.y*0.9+(si==7?0.55:0.1),Math.sin(a)*u.r); sp.scale.setScalar(0.5+0.6*Math.max(0,Math.sin(t*3+i))); sp.rotation.set(0,t,0);});
+  // dust
+  for(let i=0;i<DN;i++){const d=dseed[i]; dp[i*3]=d[0]+Math.sin(t*0.2+d[3])*0.3; dp[i*3+1]=((d[1]+t*0.12+4.5)%9)-4.5; dp[i*3+2]=d[2];} dustG.attributes.position.needsUpdate=true; lerpHex(0xffffff,s.P,0.6,dustM.color);
+  // camera
+  const cz=s.cz-lt*0.06; let cy=0.55, ly=0.05, cx=Math.sin(t*0.13)*0.5;
+  if(si==1){cy=0.2;ly=-0.25;} if(si==4||si==5){cy=0.8;ly=-0.35;} if(si==3){cy=1.0;ly=0.2;} if(si==6){cy=0.4;ly=-0.55;} if(si==7){cy=0.6;ly=0.2;}
+  cam.position.set(cx,cy,cz); cam.lookAt(0,ly,0);
+  // overlays
+  scene.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+  lineHTML='';
+  show('t0',t,0.3,6); show('t1',t,6.2,14); show('t2',t,14.2,22); show('t3',t,22.2,30); show('t4',t,30.2,38); show('t5',t,38.2,46); show('t6',t,46.2,55); show('t7',t,55.6,60.5);
+  // section labels: anchor in section-local coords
+  anchor('a_en',t,7.0,14,section,[0.4,0.62,-0.05],[700,600]);
+  anchor('a_de',t,7.7,14,section,[0.27,0.3,-0.05],[700,860]);
+  anchor('a_pu',t,8.4,14,section,[-0.06,0.27,-0.05],[70,600]);
+  anchor('a_ca',t,9.1,14,section,[-0.3,-0.5,-0.05],[70,1330]);
+  anchor('a_gu',t,9.8,14,section,[-0.62,-0.14,-0.05],[70,880]);
+  anchor('a_bo',t,10.5,14,section,[0.68,-0.95,-0.05],[700,1330]);
+  if(si==2){ {let best=0,bd=1e9; bugs.children.forEach((c,i)=>{const [x,y]=proj(c,0,0,0); const d=Math.abs(x-300)+Math.abs(y-900)+(c.position.z<0?600:0); if(d<bd){bd=d;best=i;}}); anchor('a_ba',t,15.2,22,bugs.children[best],[0,0,0],[90,600]);} anchor('a_su',t,16.0,22,sugar.children[2],[0,0,0],[720,1260]); }
+  else {show('a_ba',t,-1,-1); show('a_su',t,-1,-1);}
+  if(si==3) anchor('a_h',t,23,30,hplus.children[3]||tooth,[0,0,0],[720,600]); else show('a_h',t,-1,-1);
+  if(si==4) anchor('a_dc',t,32,38,decay,[0,0.15,-0.1],[720,560]); else show('a_dc',t,-1,-1);
+  if(si==5) anchor('a_pn',t,39,46,section,[0.0,0.25,-0.05],[70,560]); else show('a_pn',t,-1,-1);
+  if(si==6) anchor('a_fl',t,49,55,fions.children[5],[0,0,0],[720,560]); else show('a_fl',t,-1,-1);
+  svg.innerHTML=lineHTML;
+  // pH panel
+  if(show('p3',t,23.2,30,'block')){const k=eio(cl((t-23.6)/4.2)); const ph=7-2.2*k; document.getElementById('phv').textContent=ph.toFixed(1);
+    document.getElementById('phv').style.color=ph<5.5?'#FF5A7A':'#FFC233';
+    const pos=x=>((x-4)/3*100); document.getElementById('phn').style.left=pos(ph)+'%'; document.getElementById('phc').style.left=pos(5.5)+'%';}
+  // stages panel
+  if(show('p4',t,30.8,46,'block')){ for(let i=1;i<=4;i++){const e=document.getElementById('s'+i); e.className='st'+(i-1<=stage?' on':'')+(si==5&&i==4?' pain':'');}
+    document.getElementById('sfill').style.width=`calc(${(Math.min(stage,3)/3)*100}% - ${Math.min(stage,3)/3*120}px)`;}
+  // pain rings
+  ['r1','r2','r3'].forEach((id,i)=>{const e=document.getElementById(id); if(si!=5){e.style.display='none';return;} const [x,y]=proj(section,0.0,0.25,-0.05);
+    const ph=((t*0.9+i/3)%1); const R=40+ph*260; e.style.display='block'; e.style.left=(x-R)+'px'; e.style.top=(y-R)+'px'; e.style.width=e.style.height=2*R+'px'; e.style.opacity=(1-ph)*0.9;});
+  // list
+  show('p6',t,47.2,55,'block'); document.querySelectorAll('#p6 .row').forEach((r,i)=>{const p=eo(cl((t-48.6-i*1.5)/0.5)); r.style.opacity=0.25+0.75*p; r.style.transform=`translateX(${(1-p)*-60}px)`;});
+  // captions
+  let ci=-1; CAPS.forEach((c,i)=>{if(t>=c[0])ci=i}); const capE=document.getElementById('cap');
+  if(ci<0||t>59.6){capE.style.display='none';} else {capE.style.display='flex'; const ct=document.getElementById('capt'); if(ct.dataset.i!=ci){ct.innerHTML=CAPS[ci][1]; ct.dataset.i=ci;} const p=eo(cl((t-CAPS[ci][0])/0.3)); capE.style.opacity=p; capE.style.transform=`translateY(${(1-p)*20}px)`;}
+  composer.render();
+};
+await document.fonts.load('800 64px Unb'); await document.fonts.load('40px Rabar');
+window.render(0); window.ready=true;
+</script></body></html>
