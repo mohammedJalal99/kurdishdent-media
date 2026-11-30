@@ -121,3 +121,49 @@ export function run(S,O,SC,DUR,CAPS,update){
     S.composer.render();
   };
 }
+
+// ---- tongue ----
+export function tongueTop(x,z){const tp=1-0.28*Math.max(0,z/1.25); const ex=x/(0.75*tp), ez=z/1.25; const q=1-ex*ex-ez*ez; if(q<=0)return null;
+  return 0.30*0.72*Math.sqrt(q)-0.045*Math.exp(-Math.pow(x/0.1,2))*Math.min(1,(1.1-z)/0.6);}
+export function tongue(opt={}){
+  const g=new THREE.Group(); const geo=new THREE.SphereGeometry(1,160,80); const p=geo.attributes.position, v=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i); let x=v.x*0.75, y=v.y*0.30, z=v.z*1.25; const tp=1-0.28*Math.max(0,z/1.25); x*=tp;
+    if(y>0){y*=0.72; y-=0.045*Math.exp(-Math.pow(x/0.1,2))*Math.min(1,(1.1-z)/0.6)*Math.min(1,v.y*3);} else y*=0.8;
+    y+=0.004*Math.sin(x*60)*Math.sin(z*55); p.setXYZ(i,x,y,z);} geo.computeVertexNormals();
+  const mat=new THREE.MeshPhysicalMaterial({color:0xE87C8E,roughness:0.42,sheen:1,sheenColor:new THREE.Color(0xffc0cc),clearcoat:0.7,clearcoatRoughness:0.2});
+  const body=new THREE.Mesh(geo,mat); body.castShadow=body.receiveShadow=true; g.add(body);
+  // papillae
+  const R=rnd(opt.seed||3); const N=opt.n||1800; const pg=new THREE.SphereGeometry(1,8,6);
+  const pm=new THREE.MeshPhysicalMaterial({color:0xF2A3B0,roughness:0.5,sheen:1,sheenColor:new THREE.Color(0xffd6dd)});
+  const pap=new THREE.InstancedMesh(pg,pm,N); const d=new THREE.Object3D(); const col=new THREE.Color(); let k=0; const pts=[];
+  while(k<N){const x=(R()*2-1)*0.72, z=(R()*2-1)*1.2; const y=tongueTop(x,z); if(y===null||y<0.02)continue; const big=R()<0.08;
+    const s=big?0.011:0.0045+0.003*R(); d.position.set(x,y+s*0.2,z); d.scale.set(s,big?s*0.8:s*1.6,s); d.updateMatrix(); pap.setMatrixAt(k,d.matrix);
+    pap.setColorAt(k,col.setHex(big?0xD9475F:0xF3A3B2)); pts.push([x,y,z]); k++;}
+  g.add(pap);
+  // coating
+  const cg=geo.clone(); const cp=cg.attributes.position; for(let i=0;i<cp.count;i++){v.fromBufferAttribute(cp,i); if(v.y>0.01) cp.setY(i,v.y+0.012);} cg.computeVertexNormals();
+  const ca=new Float32Array(cp.count*4); for(let i=0;i<cp.count;i++){v.fromBufferAttribute(cp,i); const e=Math.pow(v.x/0.42,2)+Math.pow((v.z+0.25)/0.85,2);
+    const n=0.55+0.45*Math.sin(v.x*23+1.3)*Math.sin(v.z*17+0.4); const a=v.y>0.02?Math.max(0,Math.min(1,(1-e)*2.2))*Math.max(0,Math.min(1,n*1.4)):0; ca[i*4]=1;ca[i*4+1]=1;ca[i*4+2]=1;ca[i*4+3]=a;}
+  cg.setAttribute('color',new THREE.BufferAttribute(ca,4));
+  const coatM=new THREE.MeshPhysicalMaterial({color:0xEDE0B8,vertexColors:true,roughness:0.9,transparent:true,opacity:0.9,depthWrite:false,sheen:0.6,sheenColor:new THREE.Color(0xfff6dd),clippingPlanes:[]});
+  const coat=new THREE.Mesh(cg,coatM); coat.renderOrder=2; g.add(coat);
+  g.userData={body,pap,coat,coatM,mat,pts}; return g;
+}
+export function scraper(col=0x2EE6B6){const g=new THREE.Group(); const m=new THREE.MeshPhysicalMaterial({color:col,roughness:0.2,clearcoat:1});
+  const pts=[]; for(let i=0;i<=30;i++){const a=Math.PI*i/30; pts.push(new THREE.Vector3(Math.cos(a)*0.5,0,-Math.sin(a)*0.18));}
+  const loop=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,0.03,12),m);
+  const arm=(sx)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(sx*0.5,0,0),new THREE.Vector3(sx*0.42,0.03,0.4),new THREE.Vector3(sx*0.12,0.08,0.95),new THREE.Vector3(0,0.1,1.2)]),40,0.03,12),m);
+  const h=new THREE.Mesh(new THREE.CapsuleGeometry(0.07,1.0,8,24),m); h.rotation.x=Math.PI/2; h.position.set(0,0.12,1.75);
+  g.add(loop,arm(1),arm(-1),h); g.traverse(o=>o.castShadow=true); return g;}
+export function cigarette(){const g=new THREE.Group(); const paper=new THREE.MeshPhysicalMaterial({color:0xF4F1EA,roughness:0.6}); const filt=new THREE.MeshPhysicalMaterial({color:0xD98A3A,roughness:0.55});
+  const a=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,1.5,48),paper); a.rotation.z=Math.PI/2; a.position.x=-0.2;
+  const f=new THREE.Mesh(new THREE.CylinderGeometry(0.092,0.092,0.5,48),filt); f.rotation.z=Math.PI/2; f.position.x=0.8;
+  const e=new THREE.Mesh(new THREE.CylinderGeometry(0.088,0.088,0.06,48),new THREE.MeshPhysicalMaterial({color:0xff5a1a,emissive:0xff3a00,emissiveIntensity:2.2})); e.rotation.z=Math.PI/2; e.position.x=-0.97;
+  const ash=new THREE.Mesh(new THREE.CylinderGeometry(0.086,0.09,0.08,48),new THREE.MeshPhysicalMaterial({color:0x6d6a66,roughness:1})); ash.rotation.z=Math.PI/2; ash.position.x=-1.02;
+  g.add(a,f,e,ash); g.traverse(o=>o.castShadow=true); return g;}
+export function gumUnit(healthy=true){const g=new THREE.Group(); const t=mc(enamelMat(),80,a=>molar(a),true);
+  const m=gumMat(healthy?0xFFB0BE:0xC4001F,{side:THREE.DoubleSide}); if(!healthy){m.emissive=new THREE.Color(0xB00022); m.emissiveIntensity=0.45;}
+  const block=new THREE.Mesh(new RoundedBoxGeometry(1.3,0.5,1.05,10,0.24),m); block.position.y=-0.33; block.castShadow=block.receiveShadow=true;
+  const collar=new THREE.Mesh(new THREE.TorusGeometry(0.29,healthy?0.065:0.1,32,96),m); collar.rotation.x=Math.PI/2; collar.scale.set(1,0.82,1); collar.position.y=-0.07;
+  const paps=new THREE.Group(); for(const sx of [-1,1]){const pp=new THREE.Mesh(new THREE.SphereGeometry(healthy?0.12:0.15,32,32),m); pp.position.set(0,-0.06,sx*0.24); pp.scale.set(1.6,0.8,0.6); paps.add(pp);}
+  g.add(t,block,collar,paps); g.userData={tooth:t,mat:m}; g.scale.setScalar(1.6); return g;}
