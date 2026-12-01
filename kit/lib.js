@@ -167,3 +167,23 @@ export function gumUnit(healthy=true){const g=new THREE.Group(); const t=mc(enam
   const collar=new THREE.Mesh(new THREE.TorusGeometry(0.29,healthy?0.065:0.1,32,96),m); collar.rotation.x=Math.PI/2; collar.scale.set(1,0.82,1); collar.position.y=-0.07;
   const paps=new THREE.Group(); for(const sx of [-1,1]){const pp=new THREE.Mesh(new THREE.SphereGeometry(healthy?0.12:0.15,32,32),m); pp.position.set(0,-0.06,sx*0.24); pp.scale.set(1.6,0.8,0.6); paps.add(pp);}
   g.add(t,block,collar,paps); g.userData={tooth:t,mat:m}; g.scale.setScalar(1.6); return g;}
+
+// ---- misc props ----
+export function boneTexture(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#EAD7B5';g.fillRect(0,0,512,512); const R=rnd(77);
+  for(let i=0;i<600;i++){const x=R()*512,y=R()*512,s=3+R()*11;g.fillStyle=`rgba(${150+Math.floor(R()*40)},${105+Math.floor(R()*30)},70,${0.25+R()*0.3})`;g.beginPath();g.ellipse(x,y,s,s*0.7,R()*3,0,6.3);g.fill();}
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace; return t;}
+export function apple(){const g=new THREE.Group(); const geo=new THREE.SphereGeometry(0.5,96,64); const p=geo.attributes.position,v=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i); const r=Math.hypot(v.x,v.z); v.y*=0.88; if(v.y>0) v.y-=0.16*Math.exp(-Math.pow(r/0.16,2)); else v.y+=0.08*Math.exp(-Math.pow(r/0.12,2)); const k=1+0.08*(v.y/0.44); v.x*=k; v.z*=k; p.setXYZ(i,v.x,v.y,v.z);} geo.computeVertexNormals();
+  const body=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0xC8102E,roughness:0.22,clearcoat:1,clearcoatRoughness:0.1,sheen:0.4}));
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.028,0.24,12),new THREE.MeshPhysicalMaterial({color:0x6B4423,roughness:0.8})); stem.position.y=0.36; stem.rotation.z=0.25;
+  const leaf=new THREE.Mesh(new THREE.SphereGeometry(0.13,24,12),new THREE.MeshPhysicalMaterial({color:0x3FAF4A,roughness:0.4})); leaf.scale.set(1,0.22,0.48); leaf.position.set(0.14,0.42,0); leaf.rotation.z=-0.45;
+  g.add(body,stem,leaf); g.traverse(o=>o.castShadow=true); return g;}
+export function babyBottle(){const g=new THREE.Group(); const pts=[]; const prof=[[0,0],[0.34,0],[0.38,0.05],[0.38,0.95],[0.34,1.05],[0.3,1.1]]; prof.forEach(p=>pts.push(new THREE.Vector2(p[0],p[1])));
+  const body=new THREE.Mesh(new THREE.LatheGeometry(pts,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.05,transparent:true,opacity:0.35,clearcoat:1,side:THREE.DoubleSide,depthWrite:false}));
+  const milk=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,0.7,48),new THREE.MeshPhysicalMaterial({color:0xFFFBF0,roughness:0.4,sheen:0.5})); milk.position.y=0.38;
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.33,0.36,0.16,48),new THREE.MeshPhysicalMaterial({color:0x7FD4FF,roughness:0.3,clearcoat:1})); ring.position.y=1.15;
+  const tp=[]; for(let i=0;i<=20;i++){const t=i/20; tp.push(new THREE.Vector2(0.24*(1-t*0.55)*(t<0.6?1:1-(t-0.6)*1.4)+0.02,t*0.5));}
+  const teat=new THREE.Mesh(new THREE.LatheGeometry(tp,48),new THREE.MeshPhysicalMaterial({color:0xF5C77E,roughness:0.35,transparent:true,opacity:0.9})); teat.position.y=1.22;
+  g.add(milk,body,ring,teat); g.traverse(o=>{if(o.isMesh)o.castShadow=true}); return g;}
+export function riceGrain(){const m=new THREE.Mesh(new THREE.SphereGeometry(0.1,32,16),new THREE.MeshPhysicalMaterial({color:0xFFFDF5,roughness:0.35,sheen:0.6})); m.scale.set(0.55,0.55,1.4); m.castShadow=true; return m;}
+export function pasteBlob(col=0x9BF7FF){const m=new THREE.Mesh(blob(0.06,5,4),new THREE.MeshPhysicalMaterial({color:col,roughness:0.25,clearcoat:1})); m.scale.set(0.9,0.6,1.3); return m;}

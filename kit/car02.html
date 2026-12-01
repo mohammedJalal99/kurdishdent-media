@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ckb"><head><meta charset="utf-8">
+<link rel="stylesheet" href="car.css">
+<style>.card .t i{background:#FF7AD9;color:#1E1236} .moon{position:absolute;top:330px;left:150px;width:110px;height:110px;border-radius:50%;box-shadow:-26px 14px 0 0 #FFE3A8;transform:rotate(-20deg);filter:drop-shadow(0 0 18px #FFE3A8aa)}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<svg id="lines"></svg>
+<div class="brand"><svg width="36" height="36" viewBox="10 12 80 80"><path d="M50 21.5 A21 21 0 0 1 84 38 C84 54 76 62 73 84 A5 5 0 0 1 63 84 A13 13 0 0 0 37 84 A5 5 0 0 1 27 84 C24 62 16 54 16 38 A21 21 0 0 1 50 21.5 Z" fill="#FFF7EC"/><path d="M37 47 A13 13 0 0 0 63 47" fill="none" stroke="#1E1236" stroke-width="5" stroke-linecap="round"/><path d="M74 14 Q75.2 20.8 82 22 Q75.2 23.2 74 30 Q72.8 23.2 66 22 Q72.8 20.8 74 14 Z" fill="#2EE6B6"/></svg>kurdish dent</div>
+<div class="pg" id="pg"></div>
+<div class="dots" id="dots"></div>
+
+<div class="s" id="s1"><div class="ov" style="top:140px"><span class="kick">ددانی منداڵ</span><h1>دایکان و باوکان!<br><b style="background:linear-gradient(90deg,#FF7AD9,#FFC233);-webkit-background-clip:text;color:transparent">٤ ڕێنمایی</b></h1><p>بۆ ددانێکی ساغی منداڵەکەتان</p></div>
+ <div class="swipe">بخلیسکێنە <span style="font-family:Unb;direction:ltr">←</span></div></div>
+<div class="s" id="s2"><div class="ov" style="top:140px"><span class="kick"><em>01</em>ڕێنمایی یەکەم</span><h2>لەگەڵ یەکەم ددان<br>دەست پێبکە</h2></div>
+ <div class="card"><div class="t"><i>1</i>زوو دەست پێبکە</div><div class="d">هەر کە یەکەم ددان دەرکەوت، بە فڵچەیەکی نەرمی تایبەت بە منداڵ بیشۆ.</div></div></div>
+<div class="s" id="s3"><div class="ov" style="top:140px"><span class="kick"><em>02</em>ڕێنمایی دووەم</span><h2>هەویر بە قەد<br>دەنکە برنجێک</h2></div>
+ <div class="card"><div class="t"><i>2</i>بڕی هەویری ددان</div><div class="d">بۆ منداڵی خوار ٣ ساڵ، بڕێکی زۆر کەم بەسە، بە قەبارەی دەنکە برنجێک.</div></div></div>
+<div class="s" id="s4"><div class="moon"></div><div class="ov" style="top:140px"><span class="kick"><em>03</em>ڕێنمایی سێیەم</span><h2>شووشەی شیر<br>لە خەودا نا</h2></div>
+ <div class="card"><div class="t"><i>3</i>بە شووشەوە مەیخەوێنە</div><div class="d">شیری ناو شووشە بە درێژایی شەو لەسەر ددان دەمێنێتەوە و دەبێتە هۆی کرمی ددان.</div></div></div>
+<div class="s" id="s5"><div class="ov" style="top:140px"><span class="kick"><em>04</em>ڕێنمایی چوارەم</span><h2>لە شوشتنی ددانیدا<br>یارمەتیی بدە</h2></div>
+ <div class="card"><div class="t"><i>4</i>تۆ بۆی بشۆ</div><div class="d">تا ئەو کاتەی منداڵەکەت خۆی بە باشی دەتوانێت، تۆ بۆی بشۆ یان سەرپەرشتیی بکە.</div></div></div>
+<div class="s" id="s6"><div class="ov" style="top:130px"><span class="kick"><em>05</em>پوختە</span><h2>بیرت <b style="background:linear-gradient(90deg,#2EE6B6,#9BF7FF);-webkit-background-clip:text;color:transparent">نەچێت</b></h2>
+ <div class="tips">
+  <div class="tip"><div class="ic">1</div><div>لەگەڵ یەکەم ددان دەست پێبکە</div></div>
+  <div class="tip"><div class="ic">2</div><div>هەویر بە قەد دەنکە برنجێک</div></div>
+  <div class="tip"><div class="ic">3</div><div>شووشەی شیر لە خەودا نا</div></div>
+  <div class="tip"><div class="ic">4</div><div>لە شوشتنی ددانیدا یارمەتیی بدە</div></div>
+ </div></div></div>
+<div class="s" id="s7"><div class="ov" style="top:860px;text-align:center"><h1 style="font-family:Unb;font-size:70px;direction:ltr">kurdish dent</h1><p>زانیاریی ڕاست و ئاسان دەربارەی ددان</p><div class="cta"><span>فۆڵۆ بکە</span><span>سەیڤی بکە</span><span>بینێرە</span></div></div></div>
+
+<script type="module">
+import {THREE,RoundedBoxGeometry,stage,mc,molar,incisor,enamelMat,gumMat,toothbrush,babyBottle,riceGrain,pasteBlob} from './lib.js';
+const W=1080,H=1350; const S=stage(W,H); const {scene,cam}=S; S.bgU.uAsp.value=H/W;
+const baby=mc(enamelMat(),72,a=>molar(a,0.92),true); scene.add(baby);
+const gum=new THREE.Group(); const gb=new THREE.Mesh(new RoundedBoxGeometry(1.8,0.7,1.1,10,0.3),gumMat(0xF59AAA)); gb.castShadow=gb.receiveShadow=true;
+const inc=mc(enamelMat(),64,a=>incisor(a,0.1),true); inc.scale.setScalar(1.25); inc.position.y=0.12; gum.add(gb,inc); scene.add(gum);
+const kb=toothbrush(0xFF7AD9); const paste=pasteBlob(0x9BF7FF); paste.scale.multiplyScalar(0.55); paste.position.set(-0.05,-0.255,0); kb.add(paste); scene.add(kb);
+const kb2=toothbrush(0x2EE6B6); scene.add(kb2);
+const rice=riceGrain(); scene.add(rice);
+const bottle=babyBottle(); scene.add(bottle);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,0.07,24,96),new THREE.MeshPhysicalMaterial({color:0xFF3B5C,emissive:0xFF3B5C,emissiveIntensity:0.6})); const bar=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.12,0.12),ring.material); bar.rotation.z=-Math.PI/4; const ban=new THREE.Group(); ban.add(ring,bar); scene.add(ban);
+const sparks=new THREE.Group(); for(let i=0;i<14;i++){const s=new THREE.Mesh(new THREE.OctahedronGeometry(0.035,0),new THREE.MeshBasicMaterial({color:0xffffff})); s.scale.set(1,2.2,1); const a=i*0.9; s.position.set(Math.cos(a)*(1.3+0.2*(i%3)),-0.4+0.12*i,Math.sin(a)*1.1); sparks.add(s);} scene.add(sparks);
+const sg=new THREE.Mesh(new THREE.CircleGeometry(2.6,64),new THREE.ShadowMaterial({opacity:0.35})); sg.rotation.x=-Math.PI/2; sg.receiveShadow=true; scene.add(sg);
+const PAL={1:[0x7A1440,0x2E0818,0x0C0207,0xFF7AD9],2:[0x7A3A5A,0x2E1424,0x0C060A,0xFFC9D2],3:[0x1F4E8C,0x0E2244,0x050B18,0x9BF7FF],4:[0x1E2A6A,0x0C1230,0x04060F,0xFFE3A8],5:[0x168A72,0x0B3B33,0x031412,0x2EE6B6],6:[0x5A33A8,0x231445,0x0B0619,0xFF7AD9],7:[0x5A33A8,0x231445,0x0B0619,0x2EE6B6]};
+const N=7; const dots=document.getElementById('dots'); for(let i=0;i<N;i++) dots.appendChild(document.createElement('i'));
+const svg=document.getElementById('lines');
+window.slide=function(n){
+  document.querySelectorAll('.s').forEach(e=>e.style.display='none'); document.getElementById('s'+n).style.display='block';
+  document.getElementById('pg').textContent=n+' / '+N; [...dots.children].forEach((d,i)=>d.className=i==n-1?'on':'');
+  const p=PAL[n]; S.setBg(p,p,1,n*2.3);
+  [baby,gum,kb,kb2,rice,bottle,ban,sparks].forEach(o=>o.visible=false);
+  let cp=[0,1.6,8], la=[0,0,0]; sg.position.y=-1.3;
+  if(n==1){baby.visible=sparks.visible=kb.visible=true; baby.position.set(-0.25,-0.45,0); baby.scale.setScalar(1.35); baby.rotation.set(0.15,-0.6,0); kb.position.set(0.55,-1.05,0.6); kb.rotation.set(0.3,-0.5,0.35); kb.scale.setScalar(0.65); cp=[0,1.2,8.2]; la=[0,-0.45,0]; sg.position.y=-1.95;}
+  if(n==2){gum.visible=true; gum.position.set(0,-0.55,0); gum.rotation.set(0.35,-0.5,0); gum.scale.setScalar(1.4); cp=[0,2.2,7.2]; la=[0,-0.35,0]; sg.position.y=-1.1;}
+  if(n==3){kb.visible=rice.visible=true; kb.position.set(-0.6,-0.05,0); kb.rotation.set(0.5,-0.3,0.15); kb.scale.setScalar(1.6); rice.position.set(0.15,-0.62,0.75); rice.scale.set(0.3*1.6,0.3*1.6,0.75*1.6); rice.rotation.set(0.2,0.7,0); cp=[0,2.4,6.4]; la=[0,-0.3,0]; sg.position.y=-0.9;}
+  if(n==4){bottle.visible=ban.visible=true; bottle.position.set(0.1,-1.05,0); bottle.rotation.set(0.1,0.3,-0.25); bottle.scale.setScalar(1.0); ban.position.set(0,-0.42,0.7); ban.scale.setScalar(0.92); cp=[0,0.5,7.8]; la=[0,0.15,0]; sg.position.y=-1.3;}
+  if(n==5){kb.visible=kb2.visible=true; kb2.position.set(-0.3,-0.35,0); kb2.rotation.set(0.4,-0.4,0.7); kb2.scale.setScalar(0.95); kb.position.set(0.25,-0.9,0.3); kb.rotation.set(0.4,-0.4,0.7); kb.scale.setScalar(0.6); cp=[0,0.8,7.5]; la=[0,0.1,0];}
+  if(n==6){baby.visible=sparks.visible=true; baby.position.set(0,-1.75,0); baby.scale.setScalar(0.9); baby.rotation.set(0.15,-0.5,0); cp=[0,0.8,8.5]; la=[0,-0.2,0]; sg.position.y=-2.35;}
+  if(n==7){baby.visible=sparks.visible=true; baby.position.set(0,0.6,0); baby.scale.setScalar(1.3); baby.rotation.set(0.15,-0.7,0); cp=[0,1.4,10.5]; la=[0,-0.6,0]; sg.position.y=-0.4;}
+  cam.position.set(...cp); cam.lookAt(...la); S.bloom.strength=0.22;
+  scene.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+  svg.innerHTML=''; document.querySelectorAll('.lbl').forEach(e=>e.remove());
+  const add=(txt,col,obj,lp,x,y)=>{const e=document.createElement('div'); e.className='lbl'; e.innerHTML=`<i style="background:${col}"></i>${txt}`; e.style.left=x+'px'; e.style.top=y+'px'; document.body.appendChild(e);
+    const [ax,ay]=S.proj(obj,...lp); const r=e.getBoundingClientRect(); const lx=r.left+r.width/2>ax?r.left:r.right, ly2=r.top+r.height/2;
+    svg.innerHTML+=`<path d="M${lx} ${ly2} L${(lx+ax)/2} ${ly2} L${ax} ${ay}" stroke="#ffffffcc" stroke-width="3" fill="none"/><circle cx="${ax}" cy="${ay}" r="9" fill="#fff"/><circle cx="${ax}" cy="${ay}" r="20" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`;};
+  if(n==2) add('یەکەم ددان','#fff',inc,[0,0.35,0],640,520);
+  if(n==3){add('دەنکە برنج','#FFFDF5',rice,[0,0,0],640,520); add('هەویری ددان','#9BF7FF',paste,[0,0,0],80,860);}
+  S.composer.render();
+};
+await document.fonts.load('800 24px Unb'); await document.fonts.load('40px Rabar');
+window.slide(1); window.ready=true;
+</script></body></html>
