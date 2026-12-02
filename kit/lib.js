@@ -187,3 +187,20 @@ export function babyBottle(){const g=new THREE.Group(); const pts=[]; const prof
   g.add(milk,body,ring,teat); g.traverse(o=>{if(o.isMesh)o.castShadow=true}); return g;}
 export function riceGrain(){const m=new THREE.Mesh(new THREE.SphereGeometry(0.1,32,16),new THREE.MeshPhysicalMaterial({color:0xFFFDF5,roughness:0.35,sheen:0.6})); m.scale.set(0.55,0.55,1.4); m.castShadow=true; return m;}
 export function pasteBlob(col=0x9BF7FF){const m=new THREE.Mesh(blob(0.06,5,4),new THREE.MeshPhysicalMaterial({color:col,roughness:0.25,clearcoat:1})); m.scale.set(0.9,0.6,1.3); return m;}
+
+// ---- floss & tooth pair ----
+export function toothPair(opt={}){const g=new THREE.Group(); const em=enamelMat(opt.clip?{clippingPlanes:opt.clip}:{}); const geo=mc(em,72,a=>molar(a),true).geometry;
+  const A=new THREE.Mesh(geo,em), B=new THREE.Mesh(geo,em); A.position.x=-0.47; B.position.x=0.47; A.rotation.y=0.15; B.rotation.y=-0.15; A.castShadow=B.castShadow=true;
+  const gm=gumMat(opt.gum||0xF59AAA,{side:THREE.DoubleSide}); const block=new THREE.Mesh(new RoundedBoxGeometry(2.7,0.5,1.05,10,0.24),gm); block.position.y=-0.33; block.castShadow=block.receiveShadow=true;
+  const cols=[-0.47,0.47].map(x=>{const c=new THREE.Mesh(new THREE.TorusGeometry(0.29,0.065,32,96),gm); c.rotation.x=Math.PI/2; c.scale.set(1,0.82,1); c.position.set(x,-0.07,0); return c;});
+  const pap=new THREE.Mesh(new THREE.SphereGeometry(0.12,32,24),gm); pap.position.set(0,-0.04,0); pap.scale.set(0.75,1.0,2.3);
+  g.add(A,B,block,...cols,pap); g.userData={A,B,gm,pap}; return g;}
+export function flossC(h=0.2,x0=-0.47,open=1){ // C wrapped around tooth at x0 on the side facing +x, two strands rising to the camera side
+  const pts=[]; const r=0.33; pts.push(new THREE.Vector3(x0+0.42,h+1.4,0.32)); pts.push(new THREE.Vector3(x0+0.36,h+0.45,0.32));
+  for(let i=0;i<=16;i++){const a=(-1.15+2.3*i/16)*open; pts.push(new THREE.Vector3(x0+Math.cos(a)*r,h,Math.sin(a)*r*0.85));}
+  pts.push(new THREE.Vector3(x0+0.36,h+0.45,-0.32)); pts.push(new THREE.Vector3(x0+0.42,h+1.4,-0.32));
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,0.014,8);}
+export function flossBox(col=0x2EE6B6){const g=new THREE.Group(); const m=new THREE.MeshPhysicalMaterial({color:col,roughness:0.2,clearcoat:1});
+  const b=new THREE.Mesh(new RoundedBoxGeometry(0.9,1.1,0.5,8,0.16),m); const lid=new THREE.Mesh(new RoundedBoxGeometry(0.92,0.32,0.52,8,0.14),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.25,clearcoat:1})); lid.position.y=0.5;
+  const th=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.66,0),new THREE.Vector3(0.1,0.95,0.05),new THREE.Vector3(0.45,1.15,0.1),new THREE.Vector3(0.9,1.1,0.2)]),60,0.012,8),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.3,emissive:0xffffff,emissiveIntensity:0.15}));
+  g.add(b,lid,th); g.traverse(o=>o.castShadow=true); return g;}
