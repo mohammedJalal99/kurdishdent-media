@@ -29,3 +29,5 @@ Plan doc updated 2026-11-28 (owner asked): every Reel ≥ 1 min, 3D, unique; eac
 - Voice: write ~400-char script with `...` between sentences, one take. Find sentence starts with `ffmpeg -af silencedetect=noise=-36dB:d=0.3`. Place each sentence at its scene start + 0.3 s via `mix2.py` (config like `kit/mix_reel29.json`), scenes ~7–12 s each, total 60 s.
 - Check: `shots2.py page t1,t2,... outdir` + `sheet.py` → look at every scene; fix overlaps, hidden models, truncated labels BEFORE rendering.
 - Render: two `rend2.py` workers (frames 0–899, 900–1799), ~25 min. Encode `-preset slow -crf 17 -tune animation` (~30 MB). Look at 2–4 full-size frames from the MP4 before posting.
+
+- End card: keep the hero tooth at y≈0.95, scale ≈1.05 so it never covers the "kurdish dent" title; keep props ≥80 px inside the frame edges. A fix in one scene can be re-rendered for just that frame range (rend2.py f0 f1) and re-encoded.
