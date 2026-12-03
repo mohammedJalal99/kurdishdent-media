@@ -31,3 +31,5 @@ Plan doc updated 2026-11-28 (owner asked): every Reel ≥ 1 min, 3D, unique; eac
 - Render: two `rend2.py` workers (frames 0–899, 900–1799), ~25 min. Encode `-preset slow -crf 17 -tune animation` (~30 MB). Look at 2–4 full-size frames from the MP4 before posting.
 
 - End card: keep the hero tooth at y≈0.95, scale ≈1.05 so it never covers the "kurdish dent" title; keep props ≥80 px inside the frame edges. A fix in one scene can be re-rendered for just that frame range (rend2.py f0 f1) and re-encoded.
+
+- Yellow/orange subjects (lemon, fruit): AgX tone mapping washes them out; set S.renderer.toneMapping=THREE.ACESFilmicToneMapping (exposure 0.9) for that scene/carousel.

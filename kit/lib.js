@@ -204,3 +204,30 @@ export function flossBox(col=0x2EE6B6){const g=new THREE.Group(); const m=new TH
   const b=new THREE.Mesh(new RoundedBoxGeometry(0.9,1.1,0.5,8,0.16),m); const lid=new THREE.Mesh(new RoundedBoxGeometry(0.92,0.32,0.52,8,0.14),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.25,clearcoat:1})); lid.position.y=0.5;
   const th=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.66,0),new THREE.Vector3(0.1,0.95,0.05),new THREE.Vector3(0.45,1.15,0.1),new THREE.Vector3(0.9,1.1,0.2)]),60,0.012,8),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.3,emissive:0xffffff,emissiveIntensity:0.15}));
   g.add(b,lid,th); g.traverse(o=>o.castShadow=true); return g;}
+
+// ---- lemon, soda, candy, enamel rods ----
+export function lemonHalf(){const g=new THREE.Group(); const R=0.55;
+  const peel=new THREE.Mesh(new THREE.SphereGeometry(R,96,48,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0xFFB300,roughness:0.55,clearcoat:0.3,side:THREE.DoubleSide,emissive:0x8a5a00,emissiveIntensity:0.35}));
+  peel.scale.set(1,1.1,1); peel.rotation.x=Math.PI; 
+  const c=document.createElement('canvas'); c.width=c.height=512; const x=c.getContext('2d'); x.fillStyle='#FFF6C8'; x.beginPath(); x.arc(256,256,256,0,7); x.fill(); x.fillStyle='#FFC400'; x.beginPath(); x.arc(256,256,236,0,7); x.fill();
+  for(let i=0;i<10;i++){const a0=i/10*Math.PI*2+0.05,a1=(i+1)/10*Math.PI*2-0.05; const gr=x.createRadialGradient(256,256,20,256,256,225); gr.addColorStop(0,'#FFE680'); gr.addColorStop(1,'#FFC000'); x.fillStyle=gr; x.beginPath(); x.moveTo(256+Math.cos((a0+a1)/2)*22,256+Math.sin((a0+a1)/2)*22); x.arc(256,256,222,a0,a1); x.closePath(); x.fill();}
+  x.fillStyle='#FFF8D8'; x.beginPath(); x.arc(256,256,20,0,7); x.fill();
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  const face=new THREE.Mesh(new THREE.CircleGeometry(R,96),new THREE.MeshPhysicalMaterial({map:t,roughness:0.25,clearcoat:1,clearcoatRoughness:0.1,transmission:0,sheen:0.5})); face.rotation.x=-Math.PI/2; face.position.y=0.002;
+  g.add(peel,face); g.traverse(o=>o.castShadow=true); return g;}
+export function lemonWhole(){const geo=new THREE.SphereGeometry(0.5,96,64); const p=geo.attributes.position,v=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i); const k=Math.abs(v.x)/0.5; v.x*=1.25+0.25*Math.pow(k,8); const tip=Math.exp(-Math.pow((0.5-Math.abs(v.x))/0.06,2))*0.0; p.setXYZ(i,v.x,v.y,v.z);} geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0xFFB300,roughness:0.55,clearcoat:0.3,emissive:0x8a5a00,emissiveIntensity:0.35})); m.castShadow=true; return m;}
+export function sodaCan(col=0xD7263D){const g=new THREE.Group(); const metal=new THREE.MeshPhysicalMaterial({color:0xD9DDE3,metalness:1,roughness:0.25});
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,1.3,64,1,true),new THREE.MeshPhysicalMaterial({color:col,metalness:0.6,roughness:0.25,clearcoat:1}));
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.42,0.1,64),metal); top.position.y=0.7; const bot=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.36,0.1,64),metal); bot.position.y=-0.7;
+  const tab=new THREE.Mesh(new THREE.TorusGeometry(0.08,0.02,12,32),metal); tab.rotation.x=Math.PI/2; tab.position.set(0.1,0.76,0);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(0.425,0.425,0.25,64,1,true),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.3,clearcoat:1})); band.position.y=0.1;
+  g.add(body,top,bot,tab,band); g.traverse(o=>o.castShadow=true); return g;}
+export function candy(col=0xB5651D){const g=new THREE.Group(); const m=new THREE.MeshPhysicalMaterial({color:col,roughness:0.15,clearcoat:1,clearcoatRoughness:0.05,sheen:0.5});
+  const b=new THREE.Mesh(new RoundedBoxGeometry(0.7,0.42,0.42,6,0.16),m); const wm=new THREE.MeshPhysicalMaterial({color:0xFFC233,roughness:0.2,metalness:0.4,clearcoat:1,side:THREE.DoubleSide});
+  for(const s of [-1,1]){const w=new THREE.Mesh(new THREE.ConeGeometry(0.22,0.34,8,1,true),wm); w.rotation.z=s*Math.PI/2; w.position.x=s*0.5; g.add(w);} g.add(b); g.traverse(o=>o.castShadow=true); return g;}
+export function enamelRods(nx=14,nz=14,col=0xF4F1EA){const geo=new THREE.CylinderGeometry(0.1,0.1,0.6,6); const m=new THREE.MeshPhysicalMaterial({color:col,roughness:0.25,clearcoat:0.8,sheen:0.6});
+  const im=new THREE.InstancedMesh(geo,m,nx*nz); const d=new THREE.Object3D(); const pos=[]; let k=0;
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=(i-(nx-1)/2)*0.19+(j%2)*0.095, z=(j-(nz-1)/2)*0.165; d.position.set(x,0,z); d.updateMatrix(); im.setMatrixAt(k++,d.matrix); pos.push([x,z]);}
+  im.castShadow=im.receiveShadow=true; im.userData={pos,d}; return im;}
