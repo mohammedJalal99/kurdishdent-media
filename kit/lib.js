@@ -231,3 +231,23 @@ export function enamelRods(nx=14,nz=14,col=0xF4F1EA){const geo=new THREE.Cylinde
   const im=new THREE.InstancedMesh(geo,m,nx*nz); const d=new THREE.Object3D(); const pos=[]; let k=0;
   for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=(i-(nx-1)/2)*0.19+(j%2)*0.095, z=(j-(nz-1)/2)*0.165; d.position.set(x,0,z); d.updateMatrix(); im.setMatrixAt(k++,d.matrix); pos.push([x,z]);}
   im.castShadow=im.receiveShadow=true; im.userData={pos,d}; return im;}
+
+// ---- sensitivity props ----
+export function iceCube(){const m=new THREE.Mesh(new RoundedBoxGeometry(0.42,0.42,0.42,4,0.07),new THREE.MeshPhysicalMaterial({color:0xD8F3FF,roughness:0.08,transparent:true,opacity:0.6,clearcoat:1,emissive:0x2A7ABF,emissiveIntensity:0.15,depthWrite:false})); m.castShadow=true; return m;}
+export function waterGlass(){const g=new THREE.Group(); const gm=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.03,transparent:true,opacity:0.22,clearcoat:1,side:THREE.DoubleSide,depthWrite:false});
+  const gl=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.34,1.35,64,1,true),gm); const gb=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.08,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.05,transparent:true,opacity:0.35})); gb.position.y=-0.64;
+  const wat=new THREE.Mesh(new THREE.CylinderGeometry(0.39,0.345,0.95,64),new THREE.MeshPhysicalMaterial({color:0x4FB6FF,roughness:0.05,transparent:true,opacity:0.45,emissive:0x0A4A8A,emissiveIntensity:0.3,depthWrite:false})); wat.position.y=-0.17;
+  g.add(gl,gb,wat); return g;}
+export function tubuleSlab(n=11){const g=new THREE.Group(); const slab=new THREE.Mesh(new RoundedBoxGeometry(3.0,2.2,1.4,6,0.12),new THREE.MeshPhysicalMaterial({color:0xF2C96B,roughness:0.55,sheen:0.6,sheenColor:new THREE.Color(0xffe2a0)}));
+  const tg=new THREE.CylinderGeometry(0.045,0.045,2.26,16,1,true); const tm=new THREE.MeshPhysicalMaterial({color:0x6B4A1E,roughness:0.6,side:THREE.DoubleSide});
+  const tubes=new THREE.InstancedMesh(tg,tm,n*4); const d=new THREE.Object3D(); const pos=[]; let k=0;
+  for(let i=0;i<n;i++)for(let j=0;j<4;j++){const x=-1.25+i*(2.5/(n-1)), z=0.55-j*0.12-0.0; d.position.set(x,0,z+0.12); d.updateMatrix(); tubes.setMatrixAt(k++,d.matrix); pos.push([x,z+0.12]);}
+  const nerve=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,3.2,32),new THREE.MeshPhysicalMaterial({color:0xFF4D6D,emissive:0xff1744,emissiveIntensity:0.4,roughness:0.4})); nerve.rotation.z=Math.PI/2; nerve.position.set(0,-1.25,0.45);
+  const enamel=new THREE.Mesh(new RoundedBoxGeometry(3.05,0.35,1.45,6,0.1),new THREE.MeshPhysicalMaterial({color:0xFBF8F1,roughness:0.2,clearcoat:1,transparent:true,opacity:1})); enamel.position.y=1.25;
+  g.add(slab,tubes,nerve,enamel); g.userData={slab,tubes,nerve,enamel,pos}; g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true}); return g;}
+export function pasteTube(col=0x2EE6B6){const g=new THREE.Group(); const pts=[]; for(let i=0;i<=30;i++){const t=i/30; pts.push(new THREE.Vector2(0.28*(1-0.15*t)+0.0,t*1.5));}
+  const body=new THREE.Mesh(new THREE.LatheGeometry(pts,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.3,clearcoat:1,side:THREE.DoubleSide})); body.scale.z=0.55;
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(0.29,0.26,0.5,64,1,true),new THREE.MeshPhysicalMaterial({color:col,roughness:0.3,clearcoat:1,side:THREE.DoubleSide})); band.scale.z=0.56; band.position.y=0.55;
+  const crimp=new THREE.Mesh(new RoundedBoxGeometry(0.62,0.12,0.1,4,0.03),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.3})); crimp.position.y=1.55;
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.15,0.22,32),new THREE.MeshPhysicalMaterial({color:col,roughness:0.25,clearcoat:1})); cap.position.y=-0.12;
+  g.add(body,band,crimp,cap); g.traverse(o=>o.castShadow=true); return g;}
