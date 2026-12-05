@@ -33,3 +33,10 @@ Plan doc updated 2026-11-28 (owner asked): every Reel ≥ 1 min, 3D, unique; eac
 - End card: keep the hero tooth at y≈0.95, scale ≈1.05 so it never covers the "kurdish dent" title; keep props ≥80 px inside the frame edges. A fix in one scene can be re-rendered for just that frame range (rend2.py f0 f1) and re-encoded.
 
 - Yellow/orange subjects (lemon, fruit): AgX tone mapping washes them out; set S.renderer.toneMapping=THREE.ACESFilmicToneMapping (exposure 0.9) for that scene/carousel.
+
+
+## Silent reels (ElevenLabs credits used up until ~Dec 27)
+- Fill `CAPS=[[t,'text <b>highlight</b>'],...]` in the reel page; captions render at bottom:190px. Keep 2–3 s+ per caption.
+- mix.json: `"voice":"silence.wav","segs":[],"mgain":2.8` (silence.wav: `ffmpeg -f lavfi -i anullsrc=r=48000:cl=stereo -t 1 silence.wav`).
+- Encode with `-af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000` so music-only audio isn't quiet.
+- rend2.py ranges are end-exclusive: 0 900 and 900 1800.
