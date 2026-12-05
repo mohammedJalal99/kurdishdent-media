@@ -13,7 +13,7 @@ music.make(D,C.get('seed',3),'music.wav'); M=load('music.wav'); M=np.pad(M,((0,m
 env=np.abs(vo).max(1); win=int(0.3*SR); k=np.convolve(env,np.ones(win)/win,'same'); act=(k>0.01).astype(np.float32)
 g=np.convolve(act,np.ones(int(0.4*SR))/int(0.4*SR),'same'); duck=0.30-0.17*np.clip(g,0,1)
 fade=np.ones(N); fi=int(1.0*SR); fade[:fi]=np.linspace(0,1,fi); fo=int(2.5*SR); fade[-fo:]=np.linspace(1,0,fo)
-out=M*(duck*fade)[:,None]+vo
+out=M*(duck*fade*C.get('mgain',1.0))[:,None]+vo
 fx={}
 def sfx(name,at,gain=0.5):
     if name not in fx: fx[name]=load(f'/home/claude/kit/sfx/{name}.wav')

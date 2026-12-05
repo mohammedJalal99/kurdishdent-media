@@ -251,3 +251,15 @@ export function pasteTube(col=0x2EE6B6){const g=new THREE.Group(); const pts=[];
   const crimp=new THREE.Mesh(new RoundedBoxGeometry(0.62,0.12,0.1,4,0.03),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.3})); crimp.position.y=1.55;
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.15,0.22,32),new THREE.MeshPhysicalMaterial({color:col,roughness:0.25,clearcoat:1})); cap.position.y=-0.12;
   g.add(body,band,crimp,cap); g.traverse(o=>o.castShadow=true); return g;}
+
+// ---- checkup props ----
+export function calendar3d(){const g=new THREE.Group(); const W=2.0,H=2.1;
+  const board=new THREE.Mesh(new RoundedBoxGeometry(W,H,0.12,6,0.08),new THREE.MeshPhysicalMaterial({color:0xFBF8F1,roughness:0.45,clearcoat:0.4}));
+  const head=new THREE.Mesh(new RoundedBoxGeometry(W,0.5,0.16,6,0.07),new THREE.MeshPhysicalMaterial({color:0x2EE6B6,roughness:0.35,clearcoat:0.6})); head.position.y=H/2-0.22;
+  g.add(board,head); const rm=new THREE.MeshPhysicalMaterial({color:0xC9D2DC,metalness:1,roughness:0.2});
+  for(const x of [-0.6,-0.2,0.2,0.6]){const r=new THREE.Mesh(new THREE.TorusGeometry(0.09,0.025,16,48,Math.PI*1.4),rm); r.position.set(x,H/2+0.02,0.02); r.rotation.set(0,Math.PI/2,Math.PI*0.8); g.add(r);}
+  const cells=[]; const cm=new THREE.MeshPhysicalMaterial({color:0xE9E4DA,roughness:0.6});
+  for(let j=0;j<4;j++)for(let i=0;i<5;i++){const c=new THREE.Mesh(new RoundedBoxGeometry(0.3,0.26,0.05,3,0.04),cm.clone()); c.position.set(-0.72+i*0.36,0.32-j*0.36,0.08); g.add(c); cells.push(c);}
+  g.userData.cells=cells; g.traverse(o=>{if(o.isMesh)o.castShadow=true}); return g;}
+export function checkMark(col=0x2EE6B6){const s=new THREE.Shape(); s.moveTo(-0.5,0.05); s.lineTo(-0.15,-0.32); s.lineTo(0.52,0.38); s.lineTo(0.38,0.5); s.lineTo(-0.15,-0.05); s.lineTo(-0.36,0.18); s.closePath();
+  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:0.12,bevelEnabled:true,bevelSize:0.03,bevelThickness:0.03,bevelSegments:4}),new THREE.MeshPhysicalMaterial({color:col,emissive:col,emissiveIntensity:0.35,roughness:0.3,clearcoat:1})); m.geometry.center(); m.castShadow=true; return m;}
