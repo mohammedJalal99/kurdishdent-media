@@ -263,3 +263,12 @@ export function calendar3d(){const g=new THREE.Group(); const W=2.0,H=2.1;
   g.userData.cells=cells; g.traverse(o=>{if(o.isMesh)o.castShadow=true}); return g;}
 export function checkMark(col=0x2EE6B6){const s=new THREE.Shape(); s.moveTo(-0.5,0.05); s.lineTo(-0.15,-0.32); s.lineTo(0.52,0.38); s.lineTo(0.38,0.5); s.lineTo(-0.15,-0.05); s.lineTo(-0.36,0.18); s.closePath();
   const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:0.12,bevelEnabled:true,bevelSize:0.03,bevelThickness:0.03,bevelSegments:4}),new THREE.MeshPhysicalMaterial({color:col,emissive:col,emissiveIntensity:0.35,roughness:0.3,clearcoat:1})); m.geometry.center(); m.castShadow=true; return m;}
+
+// ---- soda props ----
+export function acidMeter(){const g=new THREE.Group(); const N=8, cols=[0x2EE6B6,0x7BE495,0xC6E35A,0xFFE45C,0xFFC233,0xFF9A3C,0xFF6A4D,0xFF3B5C];
+  const frame=new THREE.Mesh(new RoundedBoxGeometry(0.5,N*0.2+0.16,0.2,4,0.08),new THREE.MeshPhysicalMaterial({color:0x1E1236,roughness:0.4,clearcoat:0.6})); frame.position.y=(N*0.2)/2-0.1; g.add(frame);
+  const segs=[]; for(let i=0;i<N;i++){const m=new THREE.MeshPhysicalMaterial({color:cols[i],emissive:cols[i],emissiveIntensity:0.0,roughness:0.3,transparent:true,opacity:0.25}); const s=new THREE.Mesh(new RoundedBoxGeometry(0.34,0.15,0.1,3,0.04),m); s.position.set(0,i*0.2,0.08); g.add(s); segs.push(s);}
+  g.userData.set=(k)=>{segs.forEach((s,i)=>{const on=i<k*N; s.material.opacity=on?1:0.1; s.material.emissiveIntensity=on?0.55:0;});};
+  g.traverse(o=>{if(o.isMesh)o.castShadow=true}); return g;}
+export function straw(col=0xFF5A7A){const pts=[new THREE.Vector3(0,0,0),new THREE.Vector3(0,1.3,0),new THREE.Vector3(0.05,1.42,0),new THREE.Vector3(0.3,1.6,0)];
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,0.045,16),new THREE.MeshPhysicalMaterial({color:col,roughness:0.3,clearcoat:1})); m.castShadow=true; return m;}
