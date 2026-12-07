@@ -62,7 +62,7 @@ function update(t,si,lt){
   hero.visible=[0,5].includes(si); tea.visible=si==0; cof.visible=[0,4].includes(si); steam.visible=[0,4].includes(si); slab.visible=[1,2,3].includes(si); stain.visible=[2,3].includes(si); water.visible=si==3; glass.visible=ck.visible=si==4; sparks.visible=[4,5].includes(si);
   sg.position.y=-1.35;
   if(si==0){hero.position.set(0,0.0,-0.6); hero.scale.setScalar(1.15*(0.6+0.4*intro)); hero.rotation.set(0.15,-0.5+t*0.3,0);
-    tea.position.set(-0.72,-1.25,0.7); tea.scale.setScalar(0.68*intro+0.0001); tea.rotation.y=0.4; cof.position.set(0.72,-1.25,0.7); cof.scale.setScalar(0.68*eo(cl((lt-0.4)/0.9))+0.0001); cof.rotation.y=2.6;
+    tea.position.set(-0.62,-1.25,0.7); tea.scale.setScalar(0.58*intro+0.0001); tea.rotation.y=0.4; cof.position.set(0.62,-1.25,0.7); cof.scale.setScalar(0.58*eo(cl((lt-0.4)/0.9))+0.0001); cof.rotation.y=2.6;
     const kh=cl((lt-3)/3); hero.children.length; hero.material.color&&hero.material.color.setRGB(1,1-0.05*kh,1-0.16*kh); sg.position.y=-1.32;}
   else if(hero.material.color) hero.material.color.setRGB(1,1,1);
   if([1,2,3].includes(si)){slab.position.set(0,-0.65,0); slab.rotation.set(0.12,-0.35+Math.sin(t*0.25)*0.1,0); slab.scale.setScalar(si==1?0.45+0.17*eo(cl(lt/1.5)):0.62);
