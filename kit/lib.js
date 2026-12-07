@@ -272,3 +272,17 @@ export function acidMeter(){const g=new THREE.Group(); const N=8, cols=[0x2EE6B6
   g.traverse(o=>{if(o.isMesh)o.castShadow=true}); return g;}
 export function straw(col=0xFF5A7A){const pts=[new THREE.Vector3(0,0,0),new THREE.Vector3(0,1.3,0),new THREE.Vector3(0.05,1.42,0),new THREE.Vector3(0.3,1.6,0)];
   const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,0.045,16),new THREE.MeshPhysicalMaterial({color:col,roughness:0.3,clearcoat:1})); m.castShadow=true; return m;}
+
+// ---- tea/coffee props ----
+export function teaCup(liq=0x5A2E12){const g=new THREE.Group(); const pts=[]; for(let i=0;i<=24;i++){const t=i/24; pts.push(new THREE.Vector2(0.34+0.16*Math.pow(t,0.8),t*0.62));}
+  const cm=new THREE.MeshPhysicalMaterial({color:0xFBF8F1,roughness:0.25,clearcoat:1,side:THREE.DoubleSide});
+  const cup=new THREE.Mesh(new THREE.LatheGeometry(pts,64),cm); const base=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.3,0.05,48),cm);
+  const h=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.04,16,48,Math.PI*1.3),cm); h.position.set(0.5,0.34,0); h.rotation.z=-Math.PI*0.65;
+  const liquid=new THREE.Mesh(new THREE.CircleGeometry(0.46,64),new THREE.MeshPhysicalMaterial({color:liq,roughness:0.08,clearcoat:1})); liquid.rotation.x=-Math.PI/2; liquid.position.y=0.52;
+  const saucer=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.5,0.06,64),cm); saucer.position.y=-0.04;
+  g.add(cup,base,h,liquid,saucer); g.traverse(o=>{if(o.isMesh)o.castShadow=true}); g.userData={liquid}; return g;}
+export function poreSlab(nx=12,nz=7){const g=new THREE.Group(); const W=3.0,D=1.8;
+  const slab=new THREE.Mesh(new RoundedBoxGeometry(W,0.5,D,6,0.12),new THREE.MeshPhysicalMaterial({color:0xFBF8F1,roughness:0.3,clearcoat:0.8,sheen:0.4,sheenColor:new THREE.Color(0xfff0dc)})); g.add(slab);
+  const n=nx*nz; const pores=new THREE.InstancedMesh(new THREE.CircleGeometry(0.075,24),new THREE.MeshBasicMaterial({color:0xffffff}),n); const d=new THREE.Object3D(); const pos=[]; const R=rnd(31);
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=-W/2+0.3+i*(W-0.6)/(nx-1)+(R()-0.5)*0.08, z=-D/2+0.25+j*(D-0.5)/(nz-1)+(R()-0.5)*0.08; d.position.set(x,0.252,z); d.rotation.set(-Math.PI/2,0,0); const s=0.7+0.6*R(); d.scale.set(s,s,s); d.updateMatrix(); pores.setMatrixAt(pos.length,d.matrix); pores.setColorAt(pos.length,new THREE.Color(0xD9D2C4)); pos.push([x,z]);}
+  g.add(pores); slab.receiveShadow=true; g.userData={slab,pores,pos}; return g;}
