@@ -67,7 +67,7 @@ function update(t,si,lt){
     eb2.position.set(0,0,0); eb2.scale.setScalar(0.5); eb2.rotation.set(0,-Math.PI/2,0.45); eb2.updateMatrixWorld(true); const hw=new THREE.Vector3(); EH.getWorldPosition(hw); eb2.position.set(0.62-hw.x,0.08-hw.y,0.18-hw.z); EH.rotation.z=Math.sin(t*38)*0.45*k;
     arcs.scale.setScalar(k+0.0001); am.opacity=0.5+0.5*Math.sin(t*12);}
   if(si==3){mb.position.set(-0.85,0.5,0); mb.scale.setScalar(0.45); mb.rotation.set(0,-0.4,0.05); eb2.position.set(0.85,0.35,0); eb2.scale.setScalar(0.56); eb2.rotation.set(0,0.4,-0.05);
-    const p=eio(cl((lt-1.5)/6)); ringBg.position.set(0,-0.2,0.2); ringFg.position.copy(ringBg.position); ringFg.geometry.dispose(); ringFg.geometry=new THREE.RingGeometry(0.62,0.7,96,1,Math.PI/2,-Math.max(0.01,p*Math.PI*2)); ringFg.scale.x=1;
+    const p=eio(cl((lt-1.5)/6)); ringBg.position.set(0,-0.2,0.2); ringBg.scale.setScalar(0.85); ringFg.scale.setScalar(0.85); ringFg.position.copy(ringBg.position); ringFg.geometry.dispose(); const L=Math.max(0.01,p*Math.PI*2); ringFg.geometry=new THREE.RingGeometry(0.62,0.7,96,1,Math.PI/2-L,L); ringFg.material.side=THREE.DoubleSide; 
     const sec=Math.round(120*p); const el=document.getElementById('tm'); el.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
   if(si==4){cal.position.set(0,-0.3,0); cal.scale.setScalar(0.95*intro+0.0001); cal.rotation.set(-0.05,-0.3+Math.sin(t*0.3)*0.1,0); const cells=cal.userData.cells;
     cells.forEach((c,i)=>c.material.color.setHex(i==0||i==15?0xBFF5E6:0xE9E4DA)); ck.position.copy(cells[15].position).applyMatrix4(cal.matrixWorld); ck.scale.setScalar(0.32*eb(cl((lt-2)/0.6))+0.0001); ck.position.z+=0.15;}
