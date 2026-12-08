@@ -286,3 +286,16 @@ export function poreSlab(nx=12,nz=7){const g=new THREE.Group(); const W=3.0,D=1.
   const n=nx*nz; const pores=new THREE.InstancedMesh(new THREE.CircleGeometry(0.075,24),new THREE.MeshBasicMaterial({color:0xffffff}),n); const d=new THREE.Object3D(); const pos=[]; const R=rnd(31);
   for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=-W/2+0.3+i*(W-0.6)/(nx-1)+(R()-0.5)*0.08, z=-D/2+0.25+j*(D-0.5)/(nz-1)+(R()-0.5)*0.08; d.position.set(x,0.252,z); d.rotation.set(-Math.PI/2,0,0); const s=0.7+0.6*R(); d.scale.set(s,s,s); d.updateMatrix(); pores.setMatrixAt(pos.length,d.matrix); pores.setColorAt(pos.length,new THREE.Color(0xD9D2C4)); pos.push([x,z]);}
   g.add(pores); slab.receiveShadow=true; g.userData={slab,pores,pos}; return g;}
+
+// ---- electric toothbrush / upright manual brush ----
+export function eBrush(col=0x5A33A8){const g=new THREE.Group(); const m=new THREE.MeshPhysicalMaterial({color:0xFBF8F1,roughness:0.2,clearcoat:1}); const a=new THREE.MeshPhysicalMaterial({color:col,roughness:0.25,clearcoat:1});
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(0.2,1.5,12,48),m); body.position.y=-0.95;
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(0.205,0.205,0.5,48),a); band.position.y=-0.75;
+  const btn=new THREE.Mesh(new THREE.CapsuleGeometry(0.05,0.12,6,16),new THREE.MeshPhysicalMaterial({color:0xffffff,emissive:0x2EE6B6,emissiveIntensity:0.8})); btn.position.set(0,-0.55,0.19); btn.rotation.x=0.0;
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.1,0.75,32),m); neck.position.y=0.17;
+  const head=new THREE.Group(); head.position.set(0,0.62,0.02);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.07,48),a); disc.rotation.x=Math.PI/2; head.add(disc);
+  const bw=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.013,0.013,0.17,6),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.35}),60); const d=new THREE.Object3D(); let k=0;
+  for(let r=0;r<4;r++){const n=r==0?1:r*6; for(let i=0;i<n;i++){const an=i/n*Math.PI*2; d.position.set(Math.cos(an)*r*0.042,Math.sin(an)*r*0.042,0.11); d.rotation.set(Math.PI/2,0,0); d.updateMatrix(); bw.setMatrixAt(k++,d.matrix);}} bw.count=k; head.add(bw);
+  g.add(body,band,btn,neck,head); g.traverse(o=>{if(o.isMesh)o.castShadow=true}); g.userData.head=head; return g;}
+export function mBrush(col=0x2EE6B6){const w=new THREE.Group(); const b=toothbrush(col); b.rotation.z=-Math.PI/2; w.add(b); const o=new THREE.Group(); o.add(w); w.rotation.y=Math.PI/2; o.userData.inner=w; return o;}
