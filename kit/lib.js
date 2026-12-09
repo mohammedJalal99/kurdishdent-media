@@ -299,3 +299,10 @@ export function eBrush(col=0x5A33A8){const g=new THREE.Group(); const m=new THRE
   for(let r=0;r<4;r++){const n=r==0?1:r*6; for(let i=0;i<n;i++){const an=i/n*Math.PI*2; d.position.set(Math.cos(an)*r*0.042,Math.sin(an)*r*0.042,0.11); d.rotation.set(Math.PI/2,0,0); d.updateMatrix(); bw.setMatrixAt(k++,d.matrix);}} bw.count=k; head.add(bw);
   g.add(body,band,btn,neck,head); g.traverse(o=>{if(o.isMesh)o.castShadow=true}); g.userData.head=head; return g;}
 export function mBrush(col=0x2EE6B6){const w=new THREE.Group(); const b=toothbrush(col); b.rotation.z=-Math.PI/2; w.add(b); const o=new THREE.Group(); o.add(w); w.rotation.y=Math.PI/2; o.userData.inner=w; return o;}
+
+// ---- gum ----
+export function gumPellet(col=0xBFF5E6){const m=new THREE.Mesh(new RoundedBoxGeometry(0.62,0.24,0.36,6,0.11),new THREE.MeshPhysicalMaterial({color:col,roughness:0.35,clearcoat:0.9,clearcoatRoughness:0.2,sheen:0.5,sheenColor:new THREE.Color(0xffffff)})); m.castShadow=true; return m;}
+
+// ---- night ----
+export function moon(){const g=new THREE.Group(); const m=new THREE.Mesh(new THREE.SphereGeometry(0.6,64,64),new THREE.MeshPhysicalMaterial({color:0xFFF3C4,emissive:0xFFE08A,emissiveIntensity:0.35,roughness:0.9})); g.add(m);
+  const cm=new THREE.MeshPhysicalMaterial({color:0xE8D79A,emissive:0xC9B46A,emissiveIntensity:0.25,roughness:1}); [[0.2,0.25,0.12],[-0.25,-0.1,0.09],[0.1,-0.3,0.07],[-0.1,0.32,0.05]].forEach(([x,y,r])=>{const c=new THREE.Mesh(new THREE.SphereGeometry(r,24,24),cm); const z=Math.sqrt(Math.max(0,0.36-x*x-y*y))-r*0.55; c.position.set(x,y,z); c.scale.z=0.35; g.add(c);}); return g;}
