@@ -68,7 +68,7 @@ let lastR=-1; function setVessels(k){const r=Math.round(k*40)/40; if(r===lastR) 
 function update(t,si,lt){
   const intro=eb(cl(lt/0.9));
   hero.visible=si==5; cig.visible=[0,2,4].includes(si); smoke.visible=[0,2].includes(si); sec.visible=[1,2,3].includes(si); cal.visible=ck.visible=si==4; ban.visible=si==4; sparks.visible=si==5; sg.position.y=-1.35;
-  if(si==0){cig.position.set(0.15,-0.25,0.2); cig.scale.setScalar(0.95*intro+0.0001); cig.rotation.set(0.2,-0.4,0.15+Math.sin(t*0.5)*0.05);}
+  if(si==0){cig.position.set(0.0,-0.25,0.2); cig.scale.setScalar(0.82*intro+0.0001); cig.rotation.set(0.2,-0.4,0.15+Math.sin(t*0.5)*0.05);}
   if(si==2){cig.position.set(0.5,0.62,0.8); cig.scale.setScalar(0.34*intro+0.0001); cig.rotation.set(0.2,-0.3,-0.45);}
   if(si==4){cig.position.set(0.62,-0.95,0.3); cig.scale.setScalar(0.4); cig.rotation.set(0.2,-0.3,0.2); ban.position.set(0.62,-0.95,0.5); ban.scale.setScalar(0.36*eo(cl((lt-1.5)/0.6))+0.0001);
     cal.position.set(-0.35,0.05,-0.2); cal.scale.setScalar(0.72*intro+0.0001); cal.rotation.set(-0.05,-0.25,0); cal.updateMatrixWorld(true); const c=cal.userData.cells; c.forEach((x,i)=>x.material.color.setHex([2,9,16].includes(i)?0xBFF5E6:0xE9E4DA));
