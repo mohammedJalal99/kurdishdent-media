@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ckb"><head><meta charset="utf-8">
+<link rel="stylesheet" href="car.css">
+<style>.card .t i{background:#2EE6B6;color:#1E1236}.tags{position:absolute;left:0;right:0;top:1060px;display:flex;justify-content:center;gap:120px}.tags span{color:#fff;font-size:34px;padding:8px 26px;border-radius:30px;background:#1E1236;border:2px solid #ffffff40}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<svg id="lines"></svg>
+<div class="brand"><svg width="36" height="36" viewBox="10 12 80 80"><path d="M50 21.5 A21 21 0 0 1 84 38 C84 54 76 62 73 84 A5 5 0 0 1 63 84 A13 13 0 0 0 37 84 A5 5 0 0 1 27 84 C24 62 16 54 16 38 A21 21 0 0 1 50 21.5 Z" fill="#FFF7EC"/><path d="M37 47 A13 13 0 0 0 63 47" fill="none" stroke="#1E1236" stroke-width="5" stroke-linecap="round"/><path d="M74 14 Q75.2 20.8 82 22 Q75.2 23.2 74 30 Q72.8 23.2 66 22 Q72.8 20.8 74 14 Z" fill="#2EE6B6"/></svg>kurdish dent</div>
+<div class="pg" id="pg"></div>
+<div class="dots" id="dots"></div>
+
+<div class="s" id="s1"><div class="ov" style="top:140px"><span class="kick">جگەرە و دەم</span><h1>جگەرە بەم ٤ شێوەیە<br><b style="color:#FF5A7A">دەمت تێکدەدات</b></h1><p>نەک تەنها سییەکانت</p></div>
+ <div class="swipe">بخلیسکێنە <span style="font-family:Unb;direction:ltr">←</span></div></div>
+<div class="s" id="s2"><div class="ov" style="top:140px"><span class="kick"><em>01</em>یەکەم</span><h2>ڕەنگی ددان <b style="color:#FFC233">زەرد</b> دەبێت</h2></div>
+ <div class="card"><div class="t"><i>1</i>نیکۆتین و قەتران</div><div class="d">بە تێپەڕبوونی کات لەسەر ددان دەنیشن و ڕەنگی زەرد یان قاوەیی دروست دەکەن.</div></div></div>
+<div class="s" id="s3"><div class="ov" style="top:140px"><span class="kick"><em>02</em>دووەم</span><h2>بۆنی ناخۆشی دەم</h2></div>
+ <div class="card"><div class="t"><i>2</i>بۆنێکی بەردەوام</div><div class="d">جگەرە دەم وشک دەکات و بۆنی دووکەڵ لە دەم و پووکدا دەمێنێتەوە.</div></div></div>
+<div class="s" id="s4"><div class="ov" style="top:140px"><span class="kick"><em>03</em>سێیەم</span><h2>نەخۆشیی <b style="color:#FF7AA8">پووک</b></h2></div>
+ <div class="card"><div class="t"><i>3</i>مەترسیی زیاتر</div><div class="d">جگەرە مەترسیی نەخۆشیی پووک زیاد دەکات، و نیشانەکانیشی دەشارێتەوە.</div></div></div>
+<div class="s" id="s5"><div class="ov" style="top:140px"><span class="kick"><em>04</em>چوارەم</span><h2>چاکبوونەوە <b style="color:#B0B0C0">درەنگ</b> دەکەوێت</h2></div>
+ <div class="card"><div class="t"><i>4</i>دوای چارەسەر</div><div class="d">جگەرە خوێن کەمتر دەگەیەنێتە پووک، بۆیە دوای کێشانی ددان یان چارەسەر، چاکبوونەوە هێواشتر دەبێت.</div></div></div>
+<div class="s" id="s6"><div class="ov" style="top:140px"><span class="kick">هەواڵی خۆش</span><h2>واز هێنان <b style="color:#2EE6B6">هەرگیز درەنگ نییە</b></h2></div>
+ <div class="card"><div class="t"><i>✓</i>دەمیشت سوودمەند دەبێت</div><div class="d">واز هێنان لە جگەرە باشترین بڕیارە بۆ دەم و لەشت. پزیشکەکەت دەتوانێت یارمەتیت بدات.</div></div></div>
+<div class="s" id="s7"><div class="ov" style="top:860px;text-align:center"><h1 style="font-family:Unb;font-size:70px;direction:ltr">kurdish dent</h1><p>زانیاریی ڕاست و ئاسان دەربارەی ددان</p><div class="cta"><span>فۆڵۆ بکە</span><span>سەیڤی بکە</span><span>بینێرە</span></div></div></div>
+
+<script type="module">
+import {THREE,stage,mc,molar,enamelMat,cigarette,gumUnit,calendar3d,checkMark,softTex,rnd} from './lib.js';
+const W=1080,H=1350; const S=stage(W,H); const {scene,cam}=S; S.bgU.uAsp.value=H/W; const R=rnd(13);
+const tooth=mc(enamelMat(),80,a=>molar(a),true); scene.add(tooth); const G=tooth.geometry;
+const yel=new THREE.Mesh(G,new THREE.MeshPhysicalMaterial({color:0xD9B060,vertexColors:true,roughness:0.35,clearcoat:0.6})); yel.castShadow=true; scene.add(yel);
+const cig=cigarette(); scene.add(cig);
+const st=softTex(); const smoke=new THREE.Group(); for(let i=0;i<14;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:st,color:0xC8C8D0,transparent:true,depthWrite:false,opacity:0.32})); smoke.add(s);} scene.add(smoke);
+const gu=gumUnit(false); scene.add(gu);
+const cal=calendar3d(); scene.add(cal); const ck=checkMark(); scene.add(ck);
+const am=new THREE.MeshPhysicalMaterial({color:0xFF3B5C,emissive:0xFF3B5C,emissiveIntensity:0.8});
+const ban=new THREE.Group(); const bar=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.11,0.11),am); bar.rotation.z=-Math.PI/4; ban.add(new THREE.Mesh(new THREE.TorusGeometry(1.1,0.06,24,96),am),bar); scene.add(ban);
+const sparks=new THREE.Group(); for(let i=0;i<14;i++){const s=new THREE.Mesh(new THREE.OctahedronGeometry(0.035,0),new THREE.MeshBasicMaterial({color:0xffffff})); s.scale.set(1,2.2,1); const a=i*0.9; s.position.set(Math.cos(a)*(1.3+0.2*(i%3)),-0.4+0.12*i,Math.sin(a)*1.1); sparks.add(s);} scene.add(sparks);
+const sg=new THREE.Mesh(new THREE.CircleGeometry(2.8,64),new THREE.ShadowMaterial({opacity:0.35})); sg.rotation.x=-Math.PI/2; sg.receiveShadow=true; scene.add(sg);
+const PAL={1:[0x3A3F4A,0x16181E,0x060709,0xFF5A7A],2:[0x6A4A1A,0x2A1C08,0x0C0802,0xFFC233],3:[0x4A4A52,0x1C1C22,0x08080A,0xC8C8D0],4:[0x7A1440,0x2E0818,0x0C0207,0xFF7AA8],5:[0x3A3F4A,0x16181E,0x060709,0xB0B0C0],6:[0x168A72,0x0B3B33,0x031412,0x2EE6B6],7:[0x5A33A8,0x231445,0x0B0619,0x2EE6B6]};
+const N=7; const dots=document.getElementById('dots'); for(let i=0;i<N;i++) dots.appendChild(document.createElement('i'));
+function puff(){cig.updateMatrixWorld(true); const tip=new THREE.Vector3(-1.05,0,0).applyMatrix4(cig.matrixWorld); smoke.children.forEach((s,i)=>{const ph=i/14; s.position.set(tip.x+Math.sin(i*1.7)*0.12*ph,tip.y+ph*1.1,tip.z); s.scale.setScalar(0.2+0.7*ph); s.material.opacity=0.32*Math.sin(ph*Math.PI);});}
+window.slide=function(n){
+  document.querySelectorAll('.s').forEach(e=>e.style.display='none'); document.getElementById('s'+n).style.display='block';
+  document.getElementById('pg').textContent=n+' / '+N; [...dots.children].forEach((d,i)=>d.className=i==n-1?'on':'');
+  const p=PAL[n]; S.setBg(p,p,1,n*2.9);
+  [tooth,yel,cig,smoke,gu,cal,ck,ban,sparks].forEach(o=>o.visible=false);
+  let cp=[0,1.6,8], la=[0,0,0]; sg.position.y=-1.3;
+  if(n==1){yel.visible=cig.visible=smoke.visible=true; yel.position.set(-0.45,-0.85,0); yel.rotation.set(0.15,-0.5,0); yel.scale.setScalar(1.2); cig.position.set(0.55,-0.95,0.8); cig.rotation.set(0.2,0.6,0.15); cig.scale.setScalar(0.62); cp=[0,1.0,8.2]; la=[0,-0.55,0]; sg.position.y=-1.75; puff();}
+  if(n==2){tooth.visible=yel.visible=true; tooth.position.set(-0.68,-0.75,0); tooth.rotation.set(0.15,-0.5,0); tooth.scale.setScalar(1.0); yel.position.set(0.68,-0.75,0); yel.rotation.set(0.15,-0.5,0); yel.scale.setScalar(1.0); cp=[0,1.0,7.6]; la=[0,-0.45,0]; sg.position.y=-1.5;}
+  if(n==3){cig.visible=smoke.visible=true; cig.position.set(0.3,-0.75,0.3); cig.rotation.set(0.2,-0.4,0.1); cig.scale.setScalar(0.9); cp=[0,1.0,7.4]; la=[0,-0.35,0]; sg.position.y=-1.3; puff();}
+  if(n==4){gu.visible=true; gu.position.set(0,-0.4,0); gu.rotation.set(0.22,-0.5,0); gu.scale.setScalar(1.3); cp=[0,1.4,7.6]; la=[0,-0.3,0]; sg.position.y=-1.15;}
+  if(n==5){cal.visible=true; cal.position.set(0,-0.45,0); cal.rotation.set(-0.05,-0.3,0); cal.scale.setScalar(0.72); cal.userData.cells.forEach((c,i)=>c.material.color.setHex(i<14?0xD8D2DA:0xE9E4DA)); cp=[0,0.9,7.6]; la=[0,-0.35,0];}
+  if(n==6){cig.visible=ban.visible=ck.visible=true; cig.position.set(-0.35,-0.45,0.3); cig.rotation.set(0.2,-0.3,0.2); cig.scale.setScalar(0.6); ban.position.set(-0.35,-0.45,0.5); ban.scale.setScalar(0.58); ck.position.set(0.95,0.15,0.3); ck.scale.setScalar(0.5); cal.userData.cells.forEach(c=>c.material.color.setHex(0xE9E4DA)); cp=[0,1.0,7.4]; la=[0,-0.35,0];}
+  if(n==7){tooth.visible=sparks.visible=true; tooth.position.set(0,0.6,0); tooth.scale.setScalar(1.3); tooth.rotation.set(0.15,-0.7,0); cp=[0,1.4,10.5]; la=[0,-0.6,0]; sg.position.y=-0.4;}
+  cam.position.set(...cp); cam.lookAt(...la); S.bloom.strength=0.22;
+  scene.updateMatrixWorld(true); cam.updateMatrixWorld(true); S.composer.render();
+};
+await document.fonts.load('800 24px Unb'); await document.fonts.load('40px Rabar');
+window.slide(1); window.ready=true;
+</script></body></html>
