@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ckb"><head><meta charset="utf-8">
+<link rel="stylesheet" href="car.css">
+<style>.card .t i{background:#2EE6B6;color:#1E1236}.tags{position:absolute;left:0;right:0;top:1060px;display:flex;justify-content:center;gap:120px}.tags span{color:#fff;font-size:34px;padding:8px 26px;border-radius:30px;background:#1E1236;border:2px solid #ffffff40}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<svg id="lines"></svg>
+<div class="brand"><svg width="36" height="36" viewBox="10 12 80 80"><path d="M50 21.5 A21 21 0 0 1 84 38 C84 54 76 62 73 84 A5 5 0 0 1 63 84 A13 13 0 0 0 37 84 A5 5 0 0 1 27 84 C24 62 16 54 16 38 A21 21 0 0 1 50 21.5 Z" fill="#FFF7EC"/><path d="M37 47 A13 13 0 0 0 63 47" fill="none" stroke="#1E1236" stroke-width="5" stroke-linecap="round"/><path d="M74 14 Q75.2 20.8 82 22 Q75.2 23.2 74 30 Q72.8 23.2 66 22 Q72.8 20.8 74 14 Z" fill="#2EE6B6"/></svg>kurdish dent</div>
+<div class="pg" id="pg"></div>
+<div class="dots" id="dots"></div>
+
+<div class="s" id="s1"><div class="ov" style="top:140px"><span class="kick">پووک</span><h1>بۆچی پووکت<br><b style="color:#FF5A7A">خوێنی لێ دێت؟</b></h1><p>٤ هۆکاری باو</p></div>
+ <div class="swipe">بخلیسکێنە <span style="font-family:Unb;direction:ltr">←</span></div></div>
+<div class="s" id="s2"><div class="ov" style="top:140px"><span class="kick"><em>01</em>هۆکاری یەکەم</span><h2>پاشماوەی خۆراک</h2></div>
+ <div class="card"><div class="t"><i>1</i>لە نێوان ددانەکاندا</div><div class="d">پاشماوەی خۆراک و پلاک پووک هەوکردوو دەکەن. دەزوولە یارمەتی دەدات.</div></div></div>
+<div class="s" id="s3"><div class="ov" style="top:140px"><span class="kick"><em>02</em>هۆکاری دووەم</span><h2>فڵچەی <b style="color:#FF5A7A">ڕەق</b></h2></div>
+ <div class="card"><div class="t"><i>2</i>مووی ڕەق پووک دەڕووشێنێت</div><div class="d">فڵچەی نەرم هەڵبژێرە، بۆ زۆربەی خەڵک باشترینە.</div></div></div>
+<div class="s" id="s4"><div class="ov" style="top:140px"><span class="kick"><em>03</em>هۆکاری سێیەم</span><h2>شوشتنی <b style="color:#FFC233">بەهێز</b></h2></div>
+ <div class="card"><div class="t"><i>3</i>فشاری زۆر</div><div class="d">شوشتنی ددان بە فشار پووک بریندار دەکات. بە جووڵەی بچووک و نەرم بیشۆ.</div></div></div>
+<div class="s" id="s5"><div class="ov" style="top:140px"><span class="kick"><em>04</em>هۆکاری چوارەم</span><h2>نەخۆشیی <b style="color:#FF7AA8">پووک</b></h2></div>
+ <div class="card"><div class="t"><i>4</i>هەوکردنی پووک</div><div class="d">پووکی سوور و ئاوساو کە بە ئاسانی خوێنی لێ دێت، دەبێت پزیشکی ددان بیبینێت.</div></div></div>
+<div class="s" id="s6"><div class="ov" style="top:140px"><span class="kick">چی بکەیت؟</span><h2>پووکت <b style="color:#2EE6B6">بپارێزە</b></h2>
+ <div class="tips">
+  <div class="tip"><div class="ic">1</div><div>فڵچەی نەرم<small>بە جووڵەی بچووک و بێ فشار</small></div></div>
+  <div class="tip"><div class="ic">2</div><div>دەزوولە ڕۆژانە<small>بۆ نێوان ددانەکان</small></div></div>
+  <div class="tip"><div class="ic">3</div><div>ئەگەر خوێنبەربوون بەردەوام بوو<small>سەردانی پزیشکی ددان بکە</small></div></div>
+ </div></div></div>
+<div class="s" id="s7"><div class="ov" style="top:860px;text-align:center"><h1 style="font-family:Unb;font-size:70px;direction:ltr">kurdish dent</h1><p>زانیاریی ڕاست و ئاسان دەربارەی ددان</p><div class="cta"><span>فۆڵۆ بکە</span><span>سەیڤی بکە</span><span>بینێرە</span></div></div></div>
+
+<script type="module">
+import {THREE,stage,mc,molar,enamelMat,gumUnit,toothPair,mBrush,toothbrush,bacteriaChain,blob,checkMark,rnd} from './lib.js';
+const W=1080,H=1350; const S=stage(W,H); const {scene,cam}=S; S.bgU.uAsp.value=H/W;
+const tooth=mc(enamelMat(),80,a=>molar(a),true); scene.add(tooth);
+const guB=gumUnit(false), guH=gumUnit(true); scene.add(guB,guH);
+const dm=new THREE.MeshPhysicalMaterial({color:0xC4001F,roughness:0.08,clearcoat:1,emissive:0x6a0010,emissiveIntensity:0.35});
+const drops=new THREE.Group(); [[-0.2,-0.02,0.3],[0.22,-0.03,0.28],[0.0,-0.05,0.33]].forEach(p=>{const d=new THREE.Mesh(new THREE.SphereGeometry(0.05,24,24),dm); d.scale.set(1,1.5,1); d.position.set(...p); drops.add(d);}); guB.add(drops);
+const bac=new THREE.Group(); for(let i=0;i<4;i++){const b=bacteriaChain(0xB8E04A,3,i+7); b.scale.setScalar(0.28); b.position.set(-0.25+i*0.17,0.02,0.3); b.rotation.z=i; bac.add(b);} guB.add(bac);
+const P=toothPair(); scene.add(P); const food=new THREE.Mesh(blob(0.07,5,3),new THREE.MeshPhysicalMaterial({color:0xC98A3A,roughness:0.8})); food.position.set(0,0.12,0.05); P.add(food);
+const bH=mBrush(0xFF5A7A), bS=mBrush(0x2EE6B6); scene.add(bH,bS);
+const am=new THREE.MeshPhysicalMaterial({color:0xFFC233,emissive:0xFFA000,emissiveIntensity:0.6});
+const arrows=new THREE.Group(); for(let i=0;i<3;i++){const g=new THREE.Group(); const c=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.2,24),am); c.rotation.x=-Math.PI/2; c.position.z=-0.1; const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.3,12),am); sh.rotation.x=Math.PI/2; sh.position.z=0.15; g.add(c,sh); g.position.set(-0.25+i*0.25,0,0); arrows.add(g);} scene.add(arrows);
+const ck=checkMark(); scene.add(ck); const tbr=toothbrush(0x2EE6B6); scene.add(tbr);
+const sparks=new THREE.Group(); for(let i=0;i<14;i++){const s=new THREE.Mesh(new THREE.OctahedronGeometry(0.035,0),new THREE.MeshBasicMaterial({color:0xffffff})); s.scale.set(1,2.2,1); const a=i*0.9; s.position.set(Math.cos(a)*(1.3+0.2*(i%3)),-0.4+0.12*i,Math.sin(a)*1.1); sparks.add(s);} scene.add(sparks);
+const sg=new THREE.Mesh(new THREE.CircleGeometry(2.8,64),new THREE.ShadowMaterial({opacity:0.35})); sg.rotation.x=-Math.PI/2; sg.receiveShadow=true; scene.add(sg);
+const PAL={1:[0x7A1440,0x2E0818,0x0C0207,0xFF5A7A],2:[0x6A4A1A,0x2A1C08,0x0C0802,0xC98A3A],3:[0x7A1430,0x2E0814,0x0C0206,0xFF5A7A],4:[0x6A4A1A,0x2A1C08,0x0C0802,0xFFC233],5:[0x7A1440,0x2E0818,0x0C0207,0xFF7AA8],6:[0x168A72,0x0B3B33,0x031412,0x2EE6B6],7:[0x5A33A8,0x231445,0x0B0619,0x2EE6B6]};
+const N=7; const dots=document.getElementById('dots'); for(let i=0;i<N;i++) dots.appendChild(document.createElement('i'));
+window.slide=function(n){
+  document.querySelectorAll('.s').forEach(e=>e.style.display='none'); document.getElementById('s'+n).style.display='block';
+  document.getElementById('pg').textContent=n+' / '+N; [...dots.children].forEach((d,i)=>d.className=i==n-1?'on':'');
+  const p=PAL[n]; S.setBg(p,p,1,n*2.9);
+  [tooth,guB,guH,P,bH,bS,arrows,ck,sparks,tbr].forEach(o=>o.visible=false); bac.visible=false; drops.visible=true;
+  let cp=[0,1.6,8], la=[0,0,0]; sg.position.y=-1.3;
+  if(n==1){guB.visible=true; guB.position.set(0,-0.75,0); guB.rotation.set(0.22,-0.4,0); guB.scale.setScalar(1.6*1.0); cp=[0,1.4,7.4]; la=[0,-0.55,0]; sg.position.y=-1.5;}
+  if(n==2){P.visible=true; P.position.set(0,-0.6,0); P.scale.setScalar(0.78); P.rotation.set(0.3,0.0,0); cp=[0,1.4,6.4]; la=[0,-0.35,0]; sg.position.y=-1.3;}
+  if(n==3){guB.visible=bH.visible=true; guB.position.set(-0.35,-0.45,0); guB.rotation.set(0.22,-0.4,0); guB.scale.setScalar(1.6*0.75); bH.position.set(0.8,0.45,0.2); bH.scale.setScalar(0.4); bH.rotation.set(0,-0.3,0.1); cp=[0,1.4,7.6]; la=[0,-0.3,0]; sg.position.y=-1.15;}
+  if(n==4){guB.visible=tbr.visible=arrows.visible=true; guB.position.set(0,-0.6,0); guB.rotation.set(0,0,0); guB.scale.setScalar(1.6*0.85); tbr.rotation.set(Math.PI/2,0,0); tbr.scale.setScalar(0.42); tbr.position.set(-0.05,-0.5,0.56); arrows.position.set(0.2,-0.32,1.0); arrows.scale.setScalar(0.8); cp=[3.2,1.4,6.6]; la=[0,-0.5,0.3]; sg.position.y=-1.3;}
+  if(n==5){guB.visible=bac.visible=true; guB.position.set(0,-0.6,0); guB.rotation.set(0.22,-0.4,0); guB.scale.setScalar(1.6*0.9); cp=[0,1.4,7.4]; la=[0,-0.4,0]; sg.position.y=-1.3;}
+  if(n==6){ck.visible=true; ck.position.set(0,-1.45,0.3); ck.scale.setScalar(0.5); cp=[0,0.6,7.6]; la=[0,-0.6,0]; guH.position.set(-0.55,-0.85,0); guH.rotation.set(0.22,-0.4,0); guH.scale.setScalar(1.6*0.6); bS.position.set(0.75,-0.45,0.2); bS.rotation.set(0,-0.3,0.1); bS.scale.setScalar(0.3);  sg.position.y=-1.4;}
+  if(n==7){tooth.visible=sparks.visible=true; tooth.position.set(0,0.6,0); tooth.scale.setScalar(1.3); tooth.rotation.set(0.15,-0.7,0); cp=[0,1.4,10.5]; la=[0,-0.6,0]; sg.position.y=-0.4;}
+  cam.position.set(...cp); cam.lookAt(...la); S.bloom.strength=0.22;
+  scene.updateMatrixWorld(true); cam.updateMatrixWorld(true); S.composer.render();
+};
+await document.fonts.load('800 24px Unb'); await document.fonts.load('40px Rabar');
+window.slide(1); window.ready=true;
+</script></body></html>

@@ -306,3 +306,7 @@ export function gumPellet(col=0xBFF5E6){const m=new THREE.Mesh(new RoundedBoxGeo
 // ---- night ----
 export function moon(){const g=new THREE.Group(); const m=new THREE.Mesh(new THREE.SphereGeometry(0.6,64,64),new THREE.MeshPhysicalMaterial({color:0xFFF3C4,emissive:0xFFE08A,emissiveIntensity:0.35,roughness:0.9})); g.add(m);
   const cm=new THREE.MeshPhysicalMaterial({color:0xE8D79A,emissive:0xC9B46A,emissiveIntensity:0.25,roughness:1}); [[0.2,0.25,0.12],[-0.25,-0.1,0.09],[0.1,-0.3,0.07],[-0.1,0.32,0.05]].forEach(([x,y,r])=>{const c=new THREE.Mesh(new THREE.SphereGeometry(r,24,24),cm); const z=Math.sqrt(Math.max(0,0.36-x*x-y*y))-r*0.55; c.position.set(x,y,z); c.scale.z=0.35; g.add(c);}); return g;}
+
+// ---- sun ----
+export function sun(){const g=new THREE.Group(); const c=new THREE.Mesh(new THREE.SphereGeometry(0.42,48,48),new THREE.MeshPhysicalMaterial({color:0xFFC233,emissive:0xFFA000,emissiveIntensity:0.9,roughness:0.5})); g.add(c);
+  const rm=new THREE.MeshPhysicalMaterial({color:0xFFD45C,emissive:0xFFB000,emissiveIntensity:0.8}); for(let i=0;i<10;i++){const r=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.22,16),rm); const a=i/10*Math.PI*2; r.position.set(Math.cos(a)*0.6,Math.sin(a)*0.6,0); r.rotation.z=a-Math.PI/2; g.add(r);} return g;}
