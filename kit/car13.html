@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ckb"><head><meta charset="utf-8">
+<link rel="stylesheet" href="car.css">
+<style>.card .t i{background:#2EE6B6;color:#1E1236}.tags{position:absolute;left:0;right:0;top:1060px;display:flex;justify-content:center;gap:120px}.tags span{color:#fff;font-size:34px;padding:8px 26px;border-radius:30px;background:#1E1236;border:2px solid #ffffff40}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<svg id="lines"></svg>
+<div class="brand"><svg width="36" height="36" viewBox="10 12 80 80"><path d="M50 21.5 A21 21 0 0 1 84 38 C84 54 76 62 73 84 A5 5 0 0 1 63 84 A13 13 0 0 0 37 84 A5 5 0 0 1 27 84 C24 62 16 54 16 38 A21 21 0 0 1 50 21.5 Z" fill="#FFF7EC"/><path d="M37 47 A13 13 0 0 0 63 47" fill="none" stroke="#1E1236" stroke-width="5" stroke-linecap="round"/><path d="M74 14 Q75.2 20.8 82 22 Q75.2 23.2 74 30 Q72.8 23.2 66 22 Q72.8 20.8 74 14 Z" fill="#2EE6B6"/></svg>kurdish dent</div>
+<div class="pg" id="pg"></div>
+<div class="dots" id="dots"></div>
+
+<div class="s" id="s1"><div class="ov" style="top:140px"><span class="kick">کرمی ددان</span><h1>٥ نیشانەی<br><b style="color:#C98A3A">کرمی ددان</b></h1><p>زوو بیانناسەوە</p></div>
+ <div class="swipe">بخلیسکێنە <span style="font-family:Unb;direction:ltr">←</span></div></div>
+<div class="s" id="s2"><div class="ov" style="top:140px"><span class="kick"><em>01</em>نیشانەی یەکەم</span><h2>پەڵەی سپی یان قاوەیی</h2></div>
+ <div class="card"><div class="t"><i>1</i>لەسەر ڕووی ددان</div><div class="d">پەڵەی سپیی تەماوی یان قاوەیی لەوانەیە سەرەتای کرم بێت، پێش ئەوەی کون دروست ببێت.</div></div></div>
+<div class="s" id="s3"><div class="ov" style="top:140px"><span class="kick"><em>02</em>نیشانەی دووەم</span><h2>هەستیاری</h2></div>
+ <div class="card"><div class="t"><i>2</i>بە سارد و گەرم</div><div class="d">هەستێکی تیژ کاتێک شتی سارد یان گەرم دەخۆیت یان دەخۆیتەوە.</div></div></div>
+<div class="s" id="s4"><div class="ov" style="top:140px"><span class="kick"><em>03</em>نیشانەی سێیەم</span><h2>ژان لەگەڵ <b style="color:#FF7AA8">شیرینی</b></h2></div>
+ <div class="card"><div class="t"><i>3</i>دوای خواردنی شیرینی</div><div class="d">ئەگەر ددانێکت دوای شیرینی ئازاری هەبێت، لەوانەیە کرمی تێکەوتبێت.</div></div></div>
+<div class="s" id="s5"><div class="ov" style="top:140px"><span class="kick"><em>04</em>نیشانەی چوارەم</span><h2>کون لە ددان</h2></div>
+ <div class="card"><div class="t"><i>4</i>بە چاو یان بە زمان</div><div class="d">کونێک کە دەیبینیت یان بە زمانت هەستی پێ دەکەیت، نیشانەیەکی ڕوونە.</div></div></div>
+<div class="s" id="s6"><div class="ov" style="top:140px"><span class="kick"><em>05</em>نیشانەی پێنجەم</span><h2>بۆنی ناخۆش</h2></div>
+ <div class="card"><div class="t"><i>5</i>بۆن یان تامی ناخۆشی بەردەوام</div><div class="d">پاشماوەی خۆراک و بەکتریا لە ناو کونی ددان کۆدەبنەوە و بۆن دروست دەکەن.</div></div></div>
+<div class="s" id="s7"><div class="ov" style="top:140px"><span class="kick">چی بکەیت؟</span><h2>زوو <b style="color:#2EE6B6">چارەسەری بکە</b></h2></div>
+ <div class="card"><div class="t"><i>✓</i>سەردانی پزیشکی ددان بکە</div><div class="d">کرمی ددان خۆی چاک نابێتەوە. هەرچەند زووتر بدۆزرێتەوە، چارەسەرەکەی ئاسانترە.</div></div></div>
+<div class="s" id="s8"><div class="ov" style="top:860px;text-align:center"><h1 style="font-family:Unb;font-size:70px;direction:ltr">kurdish dent</h1><p>زانیاریی ڕاست و ئاسان دەربارەی ددان</p><div class="cta"><span>فۆڵۆ بکە</span><span>سەیڤی بکە</span><span>بینێرە</span></div></div></div>
+
+<script type="module">
+import {THREE,stage,mc,molar,enamelMat,blob,iceCube,candy,checkMark,softTex,bacteriaChain,rnd} from './lib.js';
+const W=1080,H=1350; const S=stage(W,H); const {scene,cam}=S; S.bgU.uAsp.value=H/W;
+const tooth=mc(enamelMat(),80,a=>molar(a),true); scene.add(tooth); const G=tooth.geometry;
+const t2=new THREE.Mesh(G,enamelMat()); t2.castShadow=true; scene.add(t2);
+const wm=new THREE.MeshPhysicalMaterial({color:0xFFFFFF,roughness:1}), bm=new THREE.MeshPhysicalMaterial({color:0x6B3A14,roughness:0.9}), km=new THREE.MeshPhysicalMaterial({color:0x1E0E06,roughness:1});
+const spots=new THREE.Group(); [[0.14,0.47,0.26,wm,0.05],[-0.2,0.42,0.29,bm,0.045],[0.3,0.36,0.22,bm,0.04],[-0.06,0.53,0.1,wm,0.045]].forEach(([x,y,z,m,r])=>{const b=new THREE.Mesh(blob(r,3,3),m); b.position.set(x,y,z); b.scale.z=0.3; b.lookAt(x*3,y*3,z*3); spots.add(b);}); t2.add(spots);
+const hole=new THREE.Mesh(blob(0.11,8,3),km); hole.position.set(0.02,0.46,0.12); hole.scale.set(1,0.45,1); t2.add(hole);
+const ice=[iceCube(),iceCube()]; ice.forEach(c=>scene.add(c));
+const cd=candy(0xFF5A7A); scene.add(cd);
+const am=new THREE.MeshPhysicalMaterial({color:0xFF3B5C,emissive:0xFF3B5C,emissiveIntensity:0.9});
+const bolt=(()=>{const s=new THREE.Shape(); [[0.1,0.6],[-0.25,0.0],[0.0,0.0],[-0.12,-0.6],[0.28,0.12],[0.04,0.12],[0.22,0.6]].forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y)); s.closePath(); const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:0.1,bevelEnabled:true,bevelSize:0.02,bevelThickness:0.02}),am); m.geometry.center(); return m;})(); scene.add(bolt);
+const st=softTex(); const fumes=new THREE.Group(); for(let i=0;i<10;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:st,color:0xA8C850,transparent:true,depthWrite:false,opacity:0.3})); const ph=i/10; s.position.set(Math.sin(i*1.9)*0.25*ph+0.1,0.35+ph*1.1,0.3); s.scale.setScalar(0.25+0.6*ph); s.material.opacity=0.35*Math.sin(ph*Math.PI); fumes.add(s);} scene.add(fumes);
+const bac=new THREE.Group(); for(let i=0;i<3;i++){const b=bacteriaChain(0xB8E04A,3,i+11); b.scale.setScalar(0.25); b.position.set(-0.1+i*0.12,0.5,0.15); bac.add(b);} 
+const ck=checkMark(); scene.add(ck);
+const sparks=new THREE.Group(); for(let i=0;i<14;i++){const s=new THREE.Mesh(new THREE.OctahedronGeometry(0.035,0),new THREE.MeshBasicMaterial({color:0xffffff})); s.scale.set(1,2.2,1); const a=i*0.9; s.position.set(Math.cos(a)*(1.3+0.2*(i%3)),-0.4+0.12*i,Math.sin(a)*1.1); sparks.add(s);} scene.add(sparks);
+const sg=new THREE.Mesh(new THREE.CircleGeometry(2.8,64),new THREE.ShadowMaterial({opacity:0.35})); sg.rotation.x=-Math.PI/2; sg.receiveShadow=true; scene.add(sg);
+const PAL={1:[0x6A3A1A,0x2A1608,0x0C0602,0xC98A3A],2:[0x5A3A1A,0x241608,0x0A0602,0xF2C96B],3:[0x1A5C9A,0x0B2848,0x040C18,0x9BE8FF],4:[0x7A1440,0x2E0818,0x0C0207,0xFF7AA8],5:[0x3A3F4A,0x16181E,0x060709,0xC98A3A],6:[0x4A5A1A,0x1C2408,0x080C02,0xA8C850],7:[0x168A72,0x0B3B33,0x031412,0x2EE6B6],8:[0x5A33A8,0x231445,0x0B0619,0x2EE6B6]};
+const N=8; const dots=document.getElementById('dots'); for(let i=0;i<N;i++) dots.appendChild(document.createElement('i'));
+window.slide=function(n){
+  document.querySelectorAll('.s').forEach(e=>e.style.display='none'); document.getElementById('s'+n).style.display='block';
+  document.getElementById('pg').textContent=n+' / '+N; [...dots.children].forEach((d,i)=>d.className=i==n-1?'on':'');
+  const p=PAL[n]; S.setBg(p,p,1,n*2.9);
+  [tooth,t2,cd,bolt,fumes,ck,sparks].concat(ice).forEach(o=>o.visible=false); spots.visible=hole.visible=false;
+  let cp=[0,1.6,8], la=[0,0,0]; sg.position.y=-1.3;
+  const T=(o,x,y,s,ry,rx)=>{o.visible=true; o.position.set(x,y,0); o.scale.setScalar(s); o.rotation.set(rx??0.35,ry??-0.4,0);};
+  if(n==1){T(t2,0,-0.75,1.45); hole.visible=true; cp=[0,1.6,8.0]; la=[0,-0.45,0]; sg.position.y=-1.75;}
+  if(n==2){T(t2,0,-0.6,1.5,-0.3,0.5); spots.visible=true; cp=[0,1.8,7.2]; la=[0,-0.35,0]; sg.position.y=-1.6;}
+  if(n==3){T(tooth,-0.45,-0.75,1.25,-0.5,0.15); ice.forEach((c,i)=>{c.visible=true; c.position.set(0.8+0.1*i,-0.85+0.5*i,0.3); c.rotation.set(i,0.5+i,0.3); c.scale.setScalar(1.0);}); bolt.visible=true; bolt.position.set(0.15,0.35,0.6); bolt.scale.setScalar(0.45); cp=[0,1.2,7.8]; la=[0,-0.45,0]; sg.position.y=-1.6;}
+  if(n==4){T(tooth,-0.45,-0.75,1.25,-0.5,0.15); cd.visible=bolt.visible=true; cd.position.set(0.62,-0.85,0.4); cd.rotation.set(0.4,0.3,0.3); cd.scale.setScalar(0.8); bolt.position.set(0.15,0.35,0.6); bolt.scale.setScalar(0.45); cp=[0,1.2,7.8]; la=[0,-0.45,0]; sg.position.y=-1.6;}
+  if(n==5){T(t2,0,-0.45,1.25,-0.3,0.55); hole.visible=true; cp=[0,1.8,7.0]; la=[0,-0.35,0]; sg.position.y=-1.6;}
+  if(n==6){T(t2,0,-0.6,1.2,-0.4,0.3); hole.visible=true; fumes.visible=true; fumes.position.set(0,-0.75,0); cp=[0,1.4,8.0]; la=[0,-0.35,0]; sg.position.y=-1.7;}
+  if(n==7){T(tooth,0,-0.7,1.3,-0.5,0.15); ck.visible=true; ck.position.set(0.85,0.2,0.4); ck.scale.setScalar(0.45); cp=[0,1.2,7.8]; la=[0,-0.45,0]; sg.position.y=-1.55;}
+  if(n==8){tooth.visible=sparks.visible=true; tooth.position.set(0,0.6,0); tooth.scale.setScalar(1.3); tooth.rotation.set(0.15,-0.7,0); cp=[0,1.4,10.5]; la=[0,-0.6,0]; sg.position.y=-0.4;}
+  cam.position.set(...cp); cam.lookAt(...la); S.bloom.strength=0.22;
+  scene.updateMatrixWorld(true); cam.updateMatrixWorld(true); S.composer.render();
+};
+await document.fonts.load('800 24px Unb'); await document.fonts.load('40px Rabar');
+window.slide(1); window.ready=true;
+</script></body></html>

@@ -310,3 +310,10 @@ export function moon(){const g=new THREE.Group(); const m=new THREE.Mesh(new THR
 // ---- sun ----
 export function sun(){const g=new THREE.Group(); const c=new THREE.Mesh(new THREE.SphereGeometry(0.42,48,48),new THREE.MeshPhysicalMaterial({color:0xFFC233,emissive:0xFFA000,emissiveIntensity:0.9,roughness:0.5})); g.add(c);
   const rm=new THREE.MeshPhysicalMaterial({color:0xFFD45C,emissive:0xFFB000,emissiveIntensity:0.8}); for(let i=0;i<10;i++){const r=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.22,16),rm); const a=i/10*Math.PI*2; r.position.set(Math.cos(a)*0.6,Math.sin(a)*0.6,0); r.rotation.z=a-Math.PI/2; g.add(r);} return g;}
+
+// ---- clock ----
+export function clock3d(){const g=new THREE.Group(); const rim=new THREE.Mesh(new THREE.TorusGeometry(0.9,0.08,24,96),new THREE.MeshPhysicalMaterial({color:0x2EE6B6,roughness:0.3,clearcoat:1}));
+  const face=new THREE.Mesh(new THREE.CylinderGeometry(0.9,0.9,0.06,96),new THREE.MeshPhysicalMaterial({color:0xFBF8F1,roughness:0.5})); face.rotation.x=Math.PI/2;
+  g.add(rim,face); const tm=new THREE.MeshPhysicalMaterial({color:0x1E1236}); for(let i=0;i<12;i++){const a=i/12*Math.PI*2; const t=new THREE.Mesh(new THREE.BoxGeometry(i%3?0.04:0.07,i%3?0.12:0.18,0.03),tm); t.position.set(Math.sin(a)*0.74,Math.cos(a)*0.74,0.05); t.rotation.z=-a; g.add(t);}
+  const hh=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.42,0.03),tm); hh.geometry.translate(0,0.18,0); hh.position.z=0.07; const mh=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.62,0.03),tm); mh.geometry.translate(0,0.27,0); mh.position.z=0.09;
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.06,24),new THREE.MeshPhysicalMaterial({color:0x2EE6B6})); hub.rotation.x=Math.PI/2; hub.position.z=0.1; g.add(hh,mh,hub); g.userData={hh,mh}; g.traverse(o=>{if(o.isMesh)o.castShadow=true}); return g;}
