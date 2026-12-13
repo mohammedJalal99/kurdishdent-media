@@ -317,3 +317,22 @@ export function clock3d(){const g=new THREE.Group(); const rim=new THREE.Mesh(ne
   g.add(rim,face); const tm=new THREE.MeshPhysicalMaterial({color:0x1E1236}); for(let i=0;i<12;i++){const a=i/12*Math.PI*2; const t=new THREE.Mesh(new THREE.BoxGeometry(i%3?0.04:0.07,i%3?0.12:0.18,0.03),tm); t.position.set(Math.sin(a)*0.74,Math.cos(a)*0.74,0.05); t.rotation.z=-a; g.add(t);}
   const hh=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.42,0.03),tm); hh.geometry.translate(0,0.18,0); hh.position.z=0.07; const mh=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.62,0.03),tm); mh.geometry.translate(0,0.27,0); mh.position.z=0.09;
   const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.06,24),new THREE.MeshPhysicalMaterial({color:0x2EE6B6})); hub.rotation.x=Math.PI/2; hub.position.z=0.1; g.add(hh,mh,hub); g.userData={hh,mh}; g.traverse(o=>{if(o.isMesh)o.castShadow=true}); return g;}
+
+// ---- braces / bottle / tools ----
+export function bracesRow(G,n=6){const g=new THREE.Group(); const steel=new THREE.MeshPhysicalMaterial({color:0xdfe6ee,metalness:1,roughness:0.2,clearcoat:1}); const pts=[], gp=[]; const teeth=[]; const S=0.62;
+  for(let i=0;i<n;i++){const u=(i-(n-1)/2)/((n-1)/2); const x=u*1.0, z=0.4-0.5*u*u; const m=new THREE.Mesh(G,enamelMat()); m.position.set(x,0,z); m.scale.setScalar(S); m.rotation.y=Math.atan2(x,z+1.2)*0.8; m.castShadow=true; g.add(m); teeth.push(m);
+    const nrm=new THREE.Vector3(Math.sin(m.rotation.y),0,Math.cos(m.rotation.y)); const b=new THREE.Mesh(new RoundedBoxGeometry(0.13,0.13,0.06,3,0.02),steel); b.position.set(x,0.16,z).addScaledVector(nrm,0.17); b.rotation.y=m.rotation.y; b.castShadow=true; g.add(b); pts.push(b.position.clone().addScaledVector(nrm,0.035)); gp.push(new THREE.Vector3(x,-0.2,z));}
+  const w=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),96,0.013,8),steel); g.add(w);
+  const e0=gp[0].clone().add(new THREE.Vector3(-0.25,0,-0.15)), e1=gp[n-1].clone().add(new THREE.Vector3(0.25,0,-0.15));
+  const gum=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([e0,...gp,e1]),96,0.24,24),gumMat(0xF59AAA)); gum.scale.y=1.0; gum.castShadow=true; gum.receiveShadow=true; g.add(gum);
+  g.userData={teeth,wire:w}; return g;}
+export function bottle(col=0x3E6B2A){const g=new THREE.Group(); const p=[[0,0],[0.32,0],[0.34,0.05],[0.34,0.9],[0.3,1.05],[0.14,1.35],[0.11,1.7],[0.12,1.78],[0,1.78]].map(([r,y])=>new THREE.Vector2(r,y));
+  const gl=new THREE.Mesh(new THREE.LatheGeometry(p,64),new THREE.MeshPhysicalMaterial({color:col,roughness:0.08,transmission:0.35,thickness:0.4,clearcoat:1,transparent:true,opacity:0.92})); gl.castShadow=true;
+  const lab=new THREE.Mesh(new THREE.CylinderGeometry(0.345,0.345,0.45,64,1,true),new THREE.MeshPhysicalMaterial({color:0xFBF8F1,roughness:0.6,side:THREE.DoubleSide})); lab.position.y=0.5;
+  const cap=new THREE.Group(); const cm=new THREE.MeshPhysicalMaterial({color:0xC9A227,metalness:1,roughness:0.25}); const top=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.16,0.05,48),cm); cap.add(top); for(let i=0;i<21;i++){const a=i/21*Math.PI*2; const f=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.07,0.02),cm); f.position.set(Math.cos(a)*0.16,-0.03,Math.sin(a)*0.16); f.rotation.y=-a; cap.add(f);} cap.position.y=1.81;
+  g.add(gl,lab,cap); g.userData.cap=cap; return g;}
+export function scissors(){const g=new THREE.Group(); const st=new THREE.MeshPhysicalMaterial({color:0xdfe6ee,metalness:1,roughness:0.15}); const hm=new THREE.MeshPhysicalMaterial({color:0x2EE6B6,roughness:0.35,clearcoat:1});
+  for(const s of [1,-1]){const b=new THREE.Group(); const bl=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.09,0.03),st); bl.position.x=0.55; const r=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.05,16,40),hm); r.position.x=-0.3; b.add(bl,r); b.rotation.z=s*0.22; g.add(b);}
+  const pin=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.1,16),st); pin.rotation.x=Math.PI/2; g.add(pin); g.traverse(o=>{if(o.isMesh)o.castShadow=true}); return g;}
+export function opener(){const g=new THREE.Group(); const st=new THREE.MeshPhysicalMaterial({color:0xdfe6ee,metalness:1,roughness:0.2}); const s=new THREE.Shape(); s.moveTo(-0.9,-0.12); s.lineTo(0.3,-0.14); s.absarc(0.45,0,0.22,-Math.PI/2,Math.PI/2,false); s.lineTo(-0.9,0.12); s.closePath(); const h=new THREE.Path(); h.absellipse(0.45,0,0.1,0.07,0,Math.PI*2); s.holes.push(h);
+  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:0.04,bevelEnabled:true,bevelSize:0.015,bevelThickness:0.015}),st); m.castShadow=true; g.add(m); return g;}
