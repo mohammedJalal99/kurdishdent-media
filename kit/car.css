@@ -15,8 +15,8 @@ canvas{position:absolute;inset:0}
 .kick{display:inline-flex;align-items:center;gap:12px;font-size:30px;color:#2EE6B6;border:1.5px solid #2EE6B699;background:#2EE6B614;border-radius:30px;padding:4px 22px 8px}
 .kick em{font-style:normal;font-family:Unb;font-size:20px;color:#1E1236;background:#2EE6B6;border-radius:16px;padding:3px 10px;direction:ltr}
 h1{font-weight:normal;font-size:84px;line-height:1.18;margin:18px 0 0}
-h1 b{font-weight:normal;background:linear-gradient(90deg,#FF5A7A,#FFB36B);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1 b.m{background:linear-gradient(90deg,#2EE6B6,#9BF7FF);-webkit-background-clip:text;background-clip:text}
+h1 b{font-weight:normal;color:#FF7A8A}
+h1 b.m{color:#2EE6B6}
 h2{font-weight:normal;font-size:70px;line-height:1.2;margin:16px 0 0}
 p{font-size:38px;line-height:1.5;color:#ffffffd0;margin:14px 0 0}
 .card{position:absolute;left:64px;right:64px;bottom:96px;direction:rtl;font-family:Rabar;color:#FFF7EC;background:#140C2AE6;border:1.5px solid #ffffff22;border-radius:34px;padding:28px 36px;box-shadow:0 30px 60px #0007}

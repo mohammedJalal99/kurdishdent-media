@@ -10,9 +10,9 @@ canvas{position:absolute;inset:0}
 .kicker{font-size:32px;color:#2EE6B6;letter-spacing:0;padding:6px 26px 8px;border-radius:40px;border:1.5px solid #2EE6B699;background:#2EE6B614;display:flex;gap:14px;align-items:center}
 .kicker em{font-style:normal;font-family:Unb;font-size:22px;color:#1E1236;background:#2EE6B6;border-radius:20px;padding:4px 12px 3px;direction:ltr}
 .h{font-size:88px;line-height:1.2;color:#FFF7EC;margin:0;text-shadow:0 8px 40px #0009;padding:0 60px;font-weight:normal}
-.h b{font-weight:normal;background:linear-gradient(90deg,#2EE6B6,#9BF7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.h b.gold{background:linear-gradient(90deg,#FFC233,#FF8A3D);-webkit-background-clip:text;background-clip:text}
-.h b.red{background:linear-gradient(90deg,#FF5A7A,#FF9A6B);-webkit-background-clip:text;background-clip:text}
+.h b{font-weight:normal;color:#2EE6B6}
+.h b.gold{color:#FFC233}
+.h b.red{color:#FF5A7A}
 .lbl{position:absolute;font-family:Rabar;direction:rtl;white-space:nowrap;display:none;padding:12px 22px 14px;border-radius:22px;background:#140C2AE6;border:1.5px solid #ffffff26;box-shadow:0 18px 40px #0008;color:#FFF7EC}
 .lbl .n{font-size:40px;line-height:1.1;display:flex;align-items:center;gap:12px}
 .lbl .n i{width:20px;height:20px;border-radius:50%;flex-shrink:0;box-shadow:0 0 14px currentColor}
