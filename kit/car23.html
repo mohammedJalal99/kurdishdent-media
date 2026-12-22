@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ckb"><head><meta charset="utf-8">
+<link rel="stylesheet" href="car.css">
+<style>.card .t i{background:#2EE6B6;color:#1E1236}.tags{position:absolute;left:0;right:0;top:1060px;display:flex;justify-content:center;gap:120px}.tags span{color:#fff;font-size:34px;padding:8px 26px;border-radius:30px;background:#1E1236;border:2px solid #ffffff40}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<svg id="lines"></svg>
+<div class="brand"><svg width="36" height="36" viewBox="10 12 80 80"><path d="M50 21.5 A21 21 0 0 1 84 38 C84 54 76 62 73 84 A5 5 0 0 1 63 84 A13 13 0 0 0 37 84 A5 5 0 0 1 27 84 C24 62 16 54 16 38 A21 21 0 0 1 50 21.5 Z" fill="#FFF7EC"/><path d="M37 47 A13 13 0 0 0 63 47" fill="none" stroke="#1E1236" stroke-width="5" stroke-linecap="round"/><path d="M74 14 Q75.2 20.8 82 22 Q75.2 23.2 74 30 Q72.8 23.2 66 22 Q72.8 20.8 74 14 Z" fill="#2EE6B6"/></svg>kurdish dent</div>
+<div class="pg" id="pg"></div>
+<div class="dots" id="dots"></div>
+
+<div class="s" id="s1"><div class="ov" style="top:140px"><span class="kick">پرسیار و وەڵام</span><h1>٥ پرسیار<br><b style="color:#9BE8FF">کە هەمووان دەیکەن</b></h1></div>
+ <div class="swipe">بخلیسکێنە <span style="font-family:Unb;direction:ltr">←</span></div></div>
+<div class="s" id="s2"><div class="ov" style="top:140px"><span class="kick"><em>01</em>پرسیار</span><h2><b style="color:#FFC233">دوو جار</b> لە ڕۆژێکدا</h2></div>
+ <div class="card"><div class="t"><i>1</i>چەند جار ددانەکانم بشۆم؟</div><div class="d">بەیانی و پێش خەو.</div></div></div>
+<div class="s" id="s3"><div class="ov" style="top:140px"><span class="kick"><em>02</em>پرسیار</span><h2><b style="color:#FFFFFF">ڕۆژی جارێک</b></h2></div>
+ <div class="card"><div class="t"><i>2</i>کەی دەزوولە بەکاربهێنم؟</div><div class="d">بۆ نێوان ددانەکان.</div></div></div>
+<div class="s" id="s4"><div class="ov" style="top:140px"><span class="kick"><em>03</em>پرسیار</span><h2>بەپێی <b style="color:#2EE6B6">ئامۆژگاریی پزیشک</b></h2></div>
+ <div class="card"><div class="t"><i>3</i>کەی پشکنین بکەم؟</div><div class="d">زۆرجار هەر ٦ مانگ جارێک.</div></div></div>
+<div class="s" id="s5"><div class="ov" style="top:140px"><span class="kick"><em>04</em>پرسیار</span><h2>هەویری <b style="color:#9BE8FF">فلۆرایددار</b></h2></div>
+ <div class="card"><div class="t"><i>4</i>کام هەویر؟</div><div class="d">مینا بەهێز دەکات.</div></div></div>
+<div class="s" id="s6"><div class="ov" style="top:140px"><span class="kick"><em>05</em>پرسیار</span><h2>هەر <b style="color:#FF7AA8">٣ بۆ ٤ مانگ</b></h2></div>
+ <div class="card"><div class="t"><i>5</i>کەی فڵچە بگۆڕم؟</div><div class="d">یان کاتێک مووەکانی چەمانەوە.</div></div></div>
+<div class="s" id="s7"><div class="ov" style="top:860px;text-align:center"><h1 style="font-family:Unb;font-size:66px;direction:ltr">kurdish dent</h1><p>زانیاریی ڕاست و ئاسان دەربارەی ددان</p><div class="cta"><span>فۆڵۆ بکە</span><span>سەیڤی بکە</span><span>بینێرە</span></div></div></div>
+
+<script type="module">
+import {THREE,stage,mc,molar,enamelMat,clock3d,flossBox,calendar3d,pasteTube,mBrush,rnd} from './lib.js';
+const W=1080,H=1350; const S=stage(W,H); const {scene,cam}=S; S.bgU.uAsp.value=H/W; const R=rnd(23);
+const tooth=mc(enamelMat(),80,a=>molar(a),true); scene.add(tooth);
+const clk=clock3d(); scene.add(clk); const fb=flossBox(0xFFFFFF); scene.add(fb); const cal=calendar3d(); scene.add(cal); const pt=pasteTube(0x2EE6B6); scene.add(pt); const mb=mBrush(0xFF7AA8); scene.add(mb);
+// thin question mark ring for cover
+const qr=new THREE.Mesh(new THREE.TorusGeometry(1.0,0.012,8,128),new THREE.MeshBasicMaterial({color:0x9BE8FF})); scene.add(qr);
+const sg=new THREE.Mesh(new THREE.CircleGeometry(2.8,64),new THREE.ShadowMaterial({opacity:0.22})); sg.rotation.x=-Math.PI/2; sg.receiveShadow=true; scene.add(sg);
+const PAL={1:[0x1A5C9A,0x0B2848,0x040C18,0x9BE8FF],2:[0x6A4A1A,0x2A1C08,0x0C0802,0xFFC233],3:[0x4A4A6A,0x1C1C2E,0x08080F,0xFFFFFF],4:[0x168A72,0x0B3B33,0x031412,0x2EE6B6],5:[0x26306E,0x0F1430,0x04050F,0x9BE8FF],6:[0x8A3A5A,0x3A1426,0x12060C,0xFF7AA8],7:[0x5A33A8,0x231445,0x0B0619,0x2EE6B6]};
+const N=7; const dots=document.getElementById('dots'); for(let i=0;i<N;i++) dots.appendChild(document.createElement('i'));
+window.slide=function(n){
+  document.querySelectorAll('.s').forEach(e=>e.style.display='none'); document.getElementById('s'+n).style.display='block';
+  document.getElementById('pg').textContent=n+' / '+N; [...dots.children].forEach((d,i)=>d.className=i==n-1?'on':'');
+  const p=PAL[n]; S.setBg(p,p,1,n*2.9);
+  [tooth,clk,fb,cal,pt,mb,qr].forEach(o=>o.visible=false);
+  let cp=[0,1.6,8], la=[0,0,0]; sg.position.y=-1.3;
+  if(n==1){tooth.visible=qr.visible=true; tooth.position.set(0,-0.5,0); tooth.scale.setScalar(0.9); tooth.rotation.set(0.15,-0.6,0); qr.position.set(0,-0.45,-0.3); qr.scale.setScalar(0.72); cp=[0,0.9,7.4]; la=[0,-0.4,0]; sg.position.y=-1.2;}
+  if(n==2){clk.visible=true; clk.position.set(0,-0.35,0); clk.scale.setScalar(0.62); clk.userData.hh.rotation.z=-0.5; clk.userData.mh.rotation.z=-2.6; cp=[0,0.6,7.4]; la=[0,-0.35,0];}
+  if(n==3){fb.visible=true; fb.position.set(0,-0.75,0); fb.scale.setScalar(0.7); fb.rotation.set(0,0.5,0); cp=[0,1.0,7.2]; la=[0,-0.4,0]; sg.position.y=-1.15;}
+  if(n==4){cal.visible=true; cal.position.set(0,-0.45,0); cal.scale.setScalar(0.58); cal.rotation.set(-0.05,0.25,0); cal.userData.cells.forEach((c,i)=>c.material.color.setHex(i==5?0x2EE6B6:0xE9E4DA)); cp=[0,0.8,7.6]; la=[0,-0.4,0];}
+  if(n==5){pt.visible=true; pt.position.set(0,-0.6,0); pt.scale.setScalar(0.55); pt.rotation.set(0.2,0.5,1.15); cp=[0,0.9,7.4]; la=[0,-0.35,0]; sg.position.y=-1.2;}
+  if(n==6){mb.visible=true; mb.position.set(0,-0.1,0); mb.scale.setScalar(0.42); mb.rotation.set(0,-0.5,0.2); cp=[0,0.9,7.4]; la=[0,-0.3,0]; sg.position.y=-1.25;}
+  if(n==7){tooth.visible=true; tooth.position.set(0,0.6,0); tooth.scale.setScalar(1.2); tooth.rotation.set(0.15,-0.7,0); cp=[0,1.4,10.5]; la=[0,-0.6,0]; sg.position.y=-0.4;}
+  cam.position.set(...cp); cam.lookAt(...la); S.bloom.strength=0.2;
+  scene.updateMatrixWorld(true); cam.updateMatrixWorld(true); S.composer.render();
+};
+await document.fonts.load('800 24px Unb'); await document.fonts.load('40px Rabar');
+window.slide(1); window.ready=true;
+</script></body></html>
